@@ -13,5 +13,6 @@
     "build:verify": "npm run build && npm run verify",
     "generate:exercises": "node scripts/generate-exercise-translations.mjs"
   },
-  "scriptVersion": "1.25.0.6"
+  "scriptVersion": "1.25.0.7",
+  "requireCompleteInstructions": true
 }
