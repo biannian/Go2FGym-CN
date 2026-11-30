@@ -1,0 +1,8 @@
+{
+  "upstream": "gadominas/Go2FGym",
+  "ref": "240855b991e9c9fa0cb82424ee7aa82b8b398c2a",
+  "version": "1.25.0",
+  "locale": "zh-CN",
+  "promptEdits": 4,
+  "builtAt": "2026-11-30T09:47:20.957Z"
+}
