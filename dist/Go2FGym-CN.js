@@ -2,7 +2,7 @@
 // These must be at the very top of the file. Do not edit.
 // icon-color: red; icon-glyph: dumbbell;
 // Go2FGym-CN localization build
-// Script version: 1.25.0.2
+// Script version: 1.25.0.3
 // Upstream: gadominas/Go2FGym@240855b991e9c9fa0cb82424ee7aa82b8b398c2a (Go2FGym 1.25.0)
 // Localization: zh-CN
 
@@ -50,7 +50,7 @@ const AI_INVITE = {
 
 // ---------------------------------------------------------------- version
 // This build's version. When releasing, bump it and add a matching entry to releases.json.
-const VERSION = '1.25.0.2';
+const VERSION = '1.25.0.3';
 const APP_ID = 'go2fgym';   // unique per app, never changes
 const REPO_RAW = 'https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/';
 const SCRIPT_FILE = 'dist/Go2FGym-CN.js';   // generated Chinese bundle path

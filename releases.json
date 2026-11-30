@@ -2,6 +2,21 @@
   "script": "dist/Go2FGym-CN.js",
   "releases": [
     {
+      "version": "1.25.0.3",
+      "title": "Go2FGym-CN 1.25.0.3",
+      "highlights": [
+        {
+          "title": "同步上游 Go2FGym 1.25.0"
+        },
+        {
+          "title": "完善简体中文界面与训练术语"
+        },
+        {
+          "title": "保留原有训练数据、设置与 AI 配置"
+        }
+      ]
+    },
+    {
       "version": "1.25.0.2",
       "title": "Go2FGym-CN 1.25.0.2",
       "highlights": [
