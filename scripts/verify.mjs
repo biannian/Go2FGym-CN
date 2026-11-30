@@ -23,5 +23,6 @@ if (!source.includes("Write in Simplified Chinese") && !source.includes("Simplif
 const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
 if (check.status !== 0) throw new Error("Generated Scriptable file failed JavaScript syntax check:\\n" + (check.stderr || check.stdout));
 const info = await readJSON("dist/build-info.json");
-console.log("Verified Go2FGym-CN", info.version, "from", info.ref);
+if (!info.sourcePatches || !info.promptEdits) throw new Error("Build metadata does not report applied source and prompt patches.");
+console.log("Verified Go2FGym-CN", info.version, "from", info.ref, "| source patches:", info.sourcePatches, "| prompt edits:", info.promptEdits);
 console.log("UI:", Object.keys(ui).length, "| terms:", Object.keys(terms).length, "| exercises:", Object.keys(exercises).length, "| bytes:", (await stat(output)).size);
