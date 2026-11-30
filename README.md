@@ -28,7 +28,7 @@ npm run build
 npm run verify
 ```
 
-生成文件：`dist/Go2FGym-CN.js`
+生成文件：`dist/Go2FGym-CN.js`。main 分支会由 GitHub Actions 自动发布构建产物，也可以直接使用 [最新 Scriptable 脚本](https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/dist/Go2FGym-CN.js)。
 
 也可以指定上游分支或 Commit：
 
@@ -62,4 +62,4 @@ Go2FGym 上游使用 MIT License；请保留上游作者版权声明和许可证
 
 ## 当前汉化范围
 
-当前提交建立可持续同步的构建框架，并提供首批常用界面、术语和动作翻译。尚未完成的文本会保持英文回退；翻译覆盖率会随着词典完善逐步提高。
+当前构建基于 Go2FGym 1.25.0，包含 237 条界面翻译、44 条肌群/器械/类别术语、16 个完整动作名称及步骤翻译；对常见英文动作命名提供规则化中文回退。主界面和常用桌面/锁屏 Widget 标签已接入中文层。其余尚未人工翻译的动作步骤、少数动态文案和日期格式仍可能显示英文，后续按模块补齐。
