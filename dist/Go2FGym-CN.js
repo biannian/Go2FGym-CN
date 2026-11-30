@@ -526,26 +526,27 @@ async function widgetModel() {
   let list = snap && Array.isArray(snap.workouts) ? snap.workouts : history.sessions.map((s) => widgetWorkout(s, null));
   list = list.filter((x) => x && isFinite(x.start)).sort((a, b) => b.start - a.start);
   const last = list[0];
-  if (!last) return { empty: "No workouts yet. Tap to start one." };
+  const groupLabel = (groups) => groups.map((name) => ({ Chest: "胸部", Back: "背部", Legs: "腿部", Shoulders: "肩部", Arms: "手臂", Glutes: "臀部", Core: "核心" }[name] || name)).join("、");
+  if (!last) return { empty: "还没有训练记录。点击开始训练。" };
   const monday = weekStartMs(Date.now());
   const week = list.filter((x) => x.start >= monday);
   const ago = Math.round((dayStartMs(Date.now()) - dayStartMs(last.start)) / 864e5);
-  const sets = (n) => n + (n === 1 ? " set" : " sets");
+  const sets = (n) => n + " 组";
   const f = new DateFormatter();
   f.dateFormat = "EEE";
-  const rows = week.filter((x) => x !== last).map((x) => ({ text: x.groups.join(", ") || "Workout", sub: f.string(new Date(x.start)) + " · " + sets(x.sets) }));
+  const rows = week.filter((x) => x !== last).map((x) => ({ text: groupLabel(x.groups) || "训练", sub: f.string(new Date(x.start)) + " · " + sets(x.sets) }));
   const fam = config.widgetFamily || "medium";
   if (fam !== "small" && fam !== "medium" && !fam.startsWith("accessory")) {   // large: the week as dots, Monday to Sunday
     const trained = new Set(week.map((x) => dayStartMs(x.start)));
     const dots = Array.from({ length: 7 }, (_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return trained.has(d.getTime()) ? "●" : "○"; });
-    rows.unshift({ text: dots.join(" "), sub: "This week, Monday to Sunday", tone: "accent" });
+    rows.unshift({ text: dots.join(" "), sub: "本周（周一至周日）", tone: "accent" });
   }
   return {
-    kicker: ago <= 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " days ago",
-    title: last.groups.join(", ") || "Workout",
+    kicker: ago <= 0 ? "Today" : ago === 1 ? "Yesterday" : ago + " 天前",
+    title: groupLabel(last.groups) || "训练",
     caption: sets(last.sets),
     rows,
-    footer: week.length + " this week",
+    footer: "本周 " + week.length + " 次训练",
   };
 }
 
@@ -966,7 +967,7 @@ const WIDGET = {
   name: ['Go2', 'F', 'Gym'],              // as on the launch screen: plain part, highlighted part, optional rest
   accent: '#A3E635',                      // the logo's focal colour (the launch screen's --sp-accent)
   icon: REPO_RAW + 'docs/icon-1024.png',  // the app icon, cached on the phone after the first fetch
-  words: { open: 'Tap to open', nothing: 'Nothing to show yet.', updated: 'Updated', yesterday: 'yesterday' },   // in the app's language
+  words: { open: '点击打开', nothing: '暂无训练记录', updated: '更新于', yesterday: '昨天' },   // in the app's language
 };
 // Brand colours, the same in every app and in light and dark mode: the logo tile's ground and lines.
 const WB = { ground: '#0E1116', raised: '#171B22', ink: '#F6F7F9', ink2: '#C9CED6', muted: '#9AA3AE', good: '#2DD4BF', warn: '#FBBF24' };
