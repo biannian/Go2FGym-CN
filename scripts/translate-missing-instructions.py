@@ -28,6 +28,11 @@ manual = read("translations/exercises-manual.zh-CN.json")
 phrases = read("translations/instructions.zh-CN.json")
 dest = "translations/instructions-machine.zh-CN.json"
 cache = read(dest) if (ROOT / dest).exists() else {}
+resume = os.environ.get("TRANSLATION_RESUME_CACHE")
+if resume and Path(resume).is_file():
+    recovered = json.loads(Path(resume).read_text(encoding="utf-8"))
+    cache = {**recovered, **cache}
+    print(f"Restored {len(recovered)} cached source steps", flush=True)
 def valid(s):
     return isinstance(s, str) and bool(re.search(r"[\u3400-\u9fff]", s)) and not re.search(r"[A-Za-z]{4,}(?:\s+[A-Za-z]{3,}){3,}", s)
 pending = set()
@@ -54,27 +59,78 @@ if pending:
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(device)
     lines = sorted(pending, key=lambda x: (len(x), x))
-    def translate(batch):
-        encoded = tokenizer([">>cmn_Hans<< " + x for x in batch], return_tensors="pt", padding=True, truncation=False)
-        if encoded["input_ids"].shape[1] > 512:
-            raise RuntimeError("Source step too long; split explicitly rather than truncate")
+    prefix = ">>cmn_Hans<< "
+    def token_count(text):
+        return len(tokenizer(prefix + text)["input_ids"])
+
+    def translate(batch, beams=3):
+        encoded = tokenizer([prefix + x for x in batch], return_tensors="pt", padding=True, truncation=False)
+        longest = encoded["input_ids"].shape[1]
+        if longest > 512:
+            return [None] * len(batch)
+        # Shorter generation bounds prevent a single looping output from stalling the batch.
+        limit = min(512, max(80, longest * 4 + 24))
         encoded = {k: v.to(device) for k, v in encoded.items()}
         with torch.inference_mode():
-            result = model.generate(**encoded, num_beams=3, max_new_tokens=512, early_stopping=True)
-        if result.shape[1] >= 512:
-            raise RuntimeError("Translation may be truncated")
-        return [converter.convert(x).strip() for x in tokenizer.batch_decode(result, skip_special_tokens=True)]
+            result = model.generate(**encoded, num_beams=beams, max_new_tokens=limit,
+                                    early_stopping=True, no_repeat_ngram_size=4)
+        outputs = []
+        for row in result.tolist():
+            tokens = row[1:]
+            if tokenizer.eos_token_id not in tokens:
+                outputs.append(None)
+                continue
+            length = tokens.index(tokenizer.eos_token_id) + 1
+            if length >= limit:
+                outputs.append(None)
+                continue
+            chinese = converter.convert(tokenizer.decode(row, skip_special_tokens=True)).strip()
+            outputs.append(chinese if valid(chinese) else None)
+        return outputs
+
+    def split_source(text):
+        # Prefer complete sentences, then clauses, then a whitespace boundary.
+        # Preserve every source character except insignificant boundary whitespace.
+        for pattern in [r"(?<=[.!?])\s+", r"(?<=[;,:])\s+", r"\s+"]:
+            boundaries = [m.start() for m in re.finditer(pattern, text)]
+            boundaries = [i for i in boundaries if len(text)*0.2 <= i <= len(text)*0.8]
+            if boundaries:
+                i = min(boundaries, key=lambda x: abs(x-len(text)/2))
+                return text[:i].strip(), text[i:].strip()
+        return None
+
+    def recover(text, depth=0):
+        if token_count(text) <= 512:
+            value = translate([text], beams=1)[0]
+            if value:
+                return value
+        parts = split_source(text)
+        if depth >= 8 or not parts or min(map(len, parts)) < 2:
+            raise RuntimeError("Unable to translate without truncation: " + text)
+        print("Retrying source step as smaller clauses:", repr(text[:100]), flush=True)
+        return "".join(recover(part, depth+1) for part in parts)
+
+    failures = []
     for offset in range(0, len(lines), 16):
         batch = lines[offset:offset + 16]
         translated = translate(batch)
         for original, chinese in zip(batch, translated, strict=True):
-            if not valid(chinese):
-                raise RuntimeError("Invalid Chinese output for: " + original)
-            cache[original] = chinese
-        if offset % 160 == 0:
-            print(f"Translated {min(offset+16,len(lines))}/{len(lines)}", flush=True)
-            save(dest, dict(sorted(cache.items())))
-    save(dest, dict(sorted(cache.items())))
+            try:
+                if not chinese:
+                    chinese = recover(original)
+                if not valid(chinese):
+                    raise RuntimeError("Invalid Chinese output")
+                cache[original] = chinese
+            except RuntimeError as error:
+                failures.append(original)
+                print("Unresolved source step:", repr(original), str(error), flush=True)
+        # Persist every batch, even when one individual translation fails.
+        save(dest, dict(sorted(cache.items())))
+        if offset % 160 == 0 or offset + 16 >= len(lines):
+            print(f"Processed {min(offset+16,len(lines))}/{len(lines)}; unresolved: {len(failures)}", flush=True)
+    if failures:
+        save("translations/instructions-unresolved.json", failures)
+        raise RuntimeError(f"{len(failures)} source steps still need review; cache saved")
 else:
     save(dest, dict(sorted(cache.items())))
 # Verify every instruction occurrence, not just distinct strings.
@@ -82,7 +138,7 @@ covered = total = 0
 for exercise in source:
     lines = exercise.get("instructions") or []
     curated = manual.get(exercise["id"])
-    translated = curated["instructions"] if curated else [phrases.get(x) or cache.get(x) for x in lines]
+    translated = curated["instructions"] if curated else [phrases.get(x) if valid(phrases.get(x)) else cache.get(x) for x in lines]
     total += len(lines)
     covered += sum(valid(x) for x in translated)
 if total != covered:
