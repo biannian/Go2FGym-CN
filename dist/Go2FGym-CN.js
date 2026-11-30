@@ -1606,6 +1606,29 @@ window.__GO2FGYM_CN__ = {"locale":"zh-CN","ui":{"Train":"训练","History":"训�
     ["Lunge", "弓步蹲", true], ["Shrug", "耸肩", true], ["Plank", "平板支撑", true],
     ["Crunches", "卷腹", true], ["Crunch", "卷腹", true], ["Sit-Up", "仰卧起坐", true],
     ["Dip", "臂屈伸", true], ["Kickback", "后踢", true], ["Leg Raise", "抬腿", true],
+    ["Ab Roller", "腹肌滚轮", true], ["Air Bike", "风阻单车", true],
+    ["Ankle Circles", "踝关节绕环", true], ["Arm Circles", "手臂绕环", true],
+    ["Around The Worlds", "环绕飞鸟", true], ["Band Pull Apart", "弹力带反向拉开", true],
+    ["Band Skull Crusher", "弹力带仰卧臂屈伸", true], ["Barbell Ab Rollout", "杠铃腹肌滚轮", true],
+    ["Barbell Side Bend", "杠铃侧屈", true], ["Bicycling, Stationary", "固定单车", true],
+    ["Bicycling", "骑行", true], ["Jump Rope", "跳绳", true], ["Step Ups", "踏台阶", true],
+    ["Step Up", "踏台阶", true], ["Windmill", "风车式", true], ["Swing", "摆动", true],
+    ["Clean", "翻举", true], ["Snatch", "抓举", true], ["Jerk", "挺举", true],
+    ["Stretch", "拉伸", true], ["Rotations", "旋转", true], ["Rotation", "旋转", true],
+    ["Twist", "转体", true], ["Reach", "伸展", true], ["March", "踏步", true],
+    ["Walk", "行走", true], ["Run", "跑步", true], ["Drag", "拖行", true],
+    ["Throw", "投掷", true], ["Pull Apart", "反向拉开", true], ["Rollout", "滚轮伸展", true],
+    ["Flexion", "屈曲", true], ["Abduction", "外展", true], ["Adduction", "内收", true],
+    ["Press", "推举", true], ["Raise", "平举", true],
+    ["Bicep", "肱二头肌", false], ["Biceps", "肱二头肌", false],
+    ["Tricep", "肱三头肌", false], ["Triceps", "肱三头肌", false],
+    ["Hamstring", "腘绳肌", false], ["Adductor", "内收肌", false],
+    ["Chest", "胸部", false], ["Shoulder", "肩部", false], ["Back", "背部", false],
+    ["Glute", "臀部", false], ["Calf", "小腿", false], ["Forearm", "前臂", false],
+    ["Advanced", "进阶", false], ["Beginner", "初级", false], ["Intermediate", "中级", false],
+    ["Underhand", "反手", false], ["Overhand", "正手", false], ["Neutral Grip", "对握", false],
+    ["Grip", "握距", false], ["Kneeling", "跪姿", false], ["Prone", "俯卧", false],
+    ["Supine", "仰卧", false], ["One Arm", "单臂", false], ["Two Arm", "双臂", false],
     ["Dumbbell", "哑铃", false], ["Barbell", "杠铃", false], ["Kettlebell", "壶铃", false],
     ["Smith Machine", "史密斯机", false], ["Resistance Band", "弹力带", false],
     ["Cable", "绳索", false], ["Machine", "器械", false], ["Bodyweight", "徒手", false],
@@ -1629,7 +1652,7 @@ window.__GO2FGYM_CN__ = {"locale":"zh-CN","ui":{"Train":"训练","History":"训�
         if (rule[2]) hasMovement = true;
       }
     });
-    if (!hasMovement) return null;
+    if (!hasMovement || /[A-Za-z]/.test(result)) return null;
     return result.replace(/\\\\s*[-–]\\\\s*/g, "").replace(/\\\\s+/g, "").trim();
   }
 
