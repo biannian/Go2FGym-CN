@@ -160,7 +160,7 @@
   },
   "Alternating_Deltoid_Raise": {
     "sourceName": "Alternating Deltoid Raise",
-    "name": "交替三角肌平举",
+    "name": "交替侧平举",
     "instructions": [
       null,
       "肘部微屈，将重量沿身体前方抬至肩部高度，避免摆动或借力。",
@@ -172,7 +172,7 @@
   },
   "Alternating_Floor_Press": {
     "sourceName": "Alternating Floor Press",
-    "name": "交替地板推举",
+    "name": "交替地板卧推",
     "instructions": [
       null,
       null,
@@ -517,7 +517,7 @@
   },
   "Barbell_Full_Squat": {
     "sourceName": "Barbell Full Squat",
-    "name": "杠铃全程深蹲",
+    "name": "杠铃全蹲",
     "instructions": [
       null,
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
@@ -608,7 +608,7 @@
   },
   "Barbell_Rear_Delt_Row": {
     "sourceName": "Barbell Rear Delt Row",
-    "name": "杠铃后侧三角肌划船",
+    "name": "杠铃后三角肌划船",
     "instructions": [
       null,
       null,
@@ -630,7 +630,7 @@
   },
   "Barbell_Seated_Calf_Raise": {
     "sourceName": "Barbell Seated Calf Raise",
-    "name": "杠铃坐姿提踵",
+    "name": "坐姿杠铃提踵",
     "instructions": [
       null,
       null,
@@ -970,7 +970,7 @@
   },
   "Bent_Press": {
     "sourceName": "Bent Press",
-    "name": "屈推举",
+    "name": "屈体推举",
     "instructions": [
       null,
       null,
@@ -1132,7 +1132,7 @@
   },
   "Box_Squat": {
     "sourceName": "Box Squat",
-    "name": "箱深蹲",
+    "name": "箱式深蹲",
     "instructions": [
       null,
       "先站到杠铃下方，将杠铃横放在肩后上方。夹紧肩胛骨并将肘部向前转，收紧上背部。将杠铃从架上取下，保持核心收紧、腰背自然伸展，后退至站位。站距加宽可更多刺激背部、臀肌、内收肌和腘绳肌；站距收窄则更偏向股四头肌。全程目视前方。",
@@ -1143,7 +1143,7 @@
   },
   "Box_Squat_with_Bands": {
     "sourceName": "Box Squat with Bands",
-    "name": "箱深蹲使用弹力带",
+    "name": "弹力带箱式深蹲",
     "instructions": [
       null,
       "先站到杠铃下方，将杠铃横放在肩后上方。夹紧肩胛骨并将肘部向前转，收紧上背部。将杠铃从架上取下，保持核心收紧、腰背自然伸展，后退至站位。站距加宽可更多刺激背部、臀肌、内收肌和腘绳肌；站距收窄则更偏向股四头肌。全程目视前方。",
@@ -1154,7 +1154,7 @@
   },
   "Box_Squat_with_Chains": {
     "sourceName": "Box Squat with Chains",
-    "name": "箱深蹲使用链条",
+    "name": "链条箱式深蹲",
     "instructions": [
       null,
       "安装链条时，先将引导链环绕在杠铃套筒上，再用弹簧扣连接主链。调整引导链长度，确保动作顶端仍有几节链条留在地面。",
@@ -1166,7 +1166,7 @@
   },
   "Brachialis-SMR": {
     "sourceName": "Brachialis-SMR",
-    "name": "肱肌自我肌筋膜放松",
+    "name": "肱肌筋膜放松",
     "instructions": [
       null,
       null
@@ -1282,7 +1282,7 @@
   },
   "Cable_Hip_Adduction": {
     "sourceName": "Cable Hip Adduction",
-    "name": "绳索髋部内收",
+    "name": "绳索髋内收",
     "instructions": [
       null,
       null,
@@ -1296,7 +1296,7 @@
   },
   "Cable_Incline_Pushdown": {
     "sourceName": "Cable Incline Pushdown",
-    "name": "绳索上斜下压",
+    "name": "上斜绳索下压",
     "instructions": [
       null,
       null,
@@ -1308,7 +1308,7 @@
   },
   "Cable_Incline_Triceps_Extension": {
     "sourceName": "Cable Incline Triceps Extension",
-    "name": "绳索上斜肱三头肌伸展",
+    "name": "上斜绳索肱三头肌伸展",
     "instructions": [
       null,
       null,
@@ -1320,7 +1320,7 @@
   },
   "Cable_Internal_Rotation": {
     "sourceName": "Cable Internal Rotation",
-    "name": "绳索内旋旋转",
+    "name": "绳索肩内旋",
     "instructions": [
       null,
       null,
@@ -1431,7 +1431,7 @@
   },
   "Cable_Rope_Rear-Delt_Rows": {
     "sourceName": "Cable Rope Rear-Delt Rows",
-    "name": "绳索反向划船",
+    "name": "绳索后三角肌划船",
     "instructions": [
       null,
       null,
