@@ -27,6 +27,7 @@ if (!source.includes('<html lang="zh-CN"')) throw new Error("HTML lang attribute
 if (!source.includes("Write in Simplified Chinese") && !source.includes("Simplified Chinese")) throw new Error("AI prompts were not localized.");
 const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
 if (check.status !== 0) throw new Error("Generated Scriptable file failed JavaScript syntax check:\\n" + (check.stderr || check.stdout));
+const info = await readJSON("dist/build-info.json");
 const installer = await readFile(path.join(ROOT, "install-cn.js"), "utf8");
 const installerCheck = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: installer, encoding: "utf8" });
 if (installerCheck.status !== 0) throw new Error("Chinese installer failed JavaScript syntax check:\n" + (installerCheck.stderr || installerCheck.stdout));
@@ -37,7 +38,6 @@ for (const file of ["scripts/build.mjs", "scripts/sync-upstream.mjs"]) {
 if (!installer.includes("https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/dist/Go2FGym-CN.js") || !installer.includes("const APP_ID = 'go2fgym'")) throw new Error("Chinese installer URL or app identity is incorrect.");
 if (upstream.commit !== info.ref) throw new Error("Build info does not match the pinned upstream commit.");
 if (!source.includes("const VERSION = '" + packageConfig.scriptVersion + "';")) throw new Error("Generated app version does not match package.json.");
-const info = await readJSON("dist/build-info.json");
 if (!info.sourcePatches || !info.promptEdits || !info.upstreamVersion) throw new Error("Build metadata does not report the upstream version and applied patches.");
 if (info.version !== packageConfig.scriptVersion) throw new Error("Generated app version does not match package.json scriptVersion.");
 if (!source.includes("const APP_ID = 'go2fgym'")) throw new Error("The upstream storage identity must remain unchanged.");
