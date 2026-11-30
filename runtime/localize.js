@@ -7,11 +7,13 @@
   var uiLower = Object.create(null);
   var termLower = Object.create(null);
   var exerciseByName = Object.create(null);
+  var exerciseByChineseName = Object.create(null);
   Object.keys(ui).forEach(function (key) { uiLower[key.toLowerCase()] = ui[key]; });
   Object.keys(terms).forEach(function (key) { termLower[key.toLowerCase()] = terms[key]; });
   Object.keys(exercises).forEach(function (id) {
     var item = exercises[id];
     if (item && item.sourceName) exerciseByName[item.sourceName.toLowerCase()] = item;
+    if (item && item.name) exerciseByChineseName[item.name.toLowerCase()] = item;
   });
 
   function dynamicText(value) {
@@ -112,14 +114,15 @@
     var result = value;
     var hasMovement = false;
     exerciseNameRules.forEach(function (rule) {
-      var pattern = new RegExp("\\\\b" + rule[0] + "\\\\b", "ig");
+      var escaped = rule[0].replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+      var pattern = new RegExp("(^|[^A-Za-z])" + escaped + "(?=$|[^A-Za-z])", "ig");
       if (pattern.test(result)) {
-        result = result.replace(pattern, rule[1]);
+        result = result.replace(pattern, function (match, prefix) { return prefix + rule[1]; });
         if (rule[2]) hasMovement = true;
       }
     });
     if (!hasMovement || /[A-Za-z]/.test(result)) return null;
-    return result.replace(/\\s*[-–]\\s*/g, "").replace(/\\s+/g, "").trim();
+    return result.replace(/\s*[-–]\s*/g, "").replace(/\s+/g, "").trim();
   }
 
   function translateString(value) {
@@ -136,8 +139,12 @@
   function currentExercise() {
     var title = document.querySelector("#app h1.title");
     if (!title) return null;
-    var sourceName = title.getAttribute("data-cn-source") || title.textContent.trim();
-    return exerciseByName[sourceName.toLowerCase()] || null;
+    var sourceNode = title.querySelector("[data-cn-source]");
+    var sourceName = title.getAttribute("data-cn-source") ||
+      (sourceNode && sourceNode.getAttribute("data-cn-source")) ||
+      title.textContent.trim();
+    var key = sourceName.toLowerCase();
+    return exerciseByName[key] || exerciseByChineseName[title.textContent.trim().toLowerCase()] || null;
   }
 
   function translateTextNode(node) {
