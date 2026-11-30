@@ -1,0 +1,27 @@
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const readJSON = async (name) => JSON.parse(await readFile(path.join(ROOT, name), "utf8"));
+const ui = await readJSON("translations/ui.zh-CN.json");
+const terms = await readJSON("translations/terms.zh-CN.json");
+const exercises = await readJSON("translations/exercises.zh-CN.json");
+for (const [name, data] of [["ui", ui], ["terms", terms], ["exercises", exercises]]) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error(name + " translation file must contain a JSON object.");
+}
+for (const [id, item] of Object.entries(exercises)) {
+  if (!item.sourceName || !item.name || !Array.isArray(item.instructions)) throw new Error("Invalid exercise translation entry: " + id);
+  if (item.instructions.some((line) => typeof line !== "string" || !line.trim())) throw new Error("Empty instruction translation: " + id);
+}
+const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
+const source = await readFile(output, "utf8");
+if (!source.includes("window.__GO2FGYM_CN__ = ")) throw new Error("Localization payload was not injected.");
+if (!source.includes("__GO2FGYM_CN_READY__")) throw new Error("Localization runtime was not injected.");
+if (!source.includes('<html lang="zh-CN"')) throw new Error("HTML lang attribute was not localized.");
+if (!source.includes("Write in Simplified Chinese") && !source.includes("Simplified Chinese")) throw new Error("AI prompts were not localized.");
+const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
+if (check.status !== 0) throw new Error("Generated Scriptable file failed JavaScript syntax check:\\n" + (check.stderr || check.stdout));
+const info = await readJSON("dist/build-info.json");
+console.log("Verified Go2FGym-CN", info.version, "from", info.ref);
+console.log("UI:", Object.keys(ui).length, "| terms:", Object.keys(terms).length, "| exercises:", Object.keys(exercises).length, "| bytes:", (await stat(output)).size);
