@@ -1,0 +1,65 @@
+# Go2FGym-CN
+
+简体中文本地化增强版，基于上游 [gadominas/Go2FGym](https://github.com/gadominas/Go2FGym)。
+
+本项目采用 **upstream source + localization overlay + build** 的方式维护，不长期维护一份与上游分叉的完整业务源码。
+
+## 设计原则
+
+- 上游 `Go2FGym.js` 是唯一业务逻辑来源。
+- 中文界面、术语和动作翻译独立存放在 `translations/`。
+- `runtime/localize.js` 通过 WebView DOM 本地化动态生成的界面文字。
+- `scripts/build.mjs` 从固定的上游 Commit 拉取源码，注入本地化运行时，生成 Scriptable 可直接导入的单文件。
+- 上游同步只更新 `upstream.json` 并创建 PR；不会自动覆盖正式发布文件。
+- 补丁锚点失效、翻译文件格式错误或构建校验失败时，构建直接失败，不生成假成功版本。
+
+## 当前基线
+
+见 [upstream.json](./upstream.json)。初始基线固定为上游 main 的 Commit：
+
+`240855b991e9c9fa0cb82424ee7aa82b8b398c2a`
+
+## 构建
+
+需要 Node.js 20 或更高版本，无第三方 npm 依赖。
+
+```bash
+npm run build
+npm run verify
+```
+
+生成文件：`dist/Go2FGym-CN.js`
+
+也可以指定上游分支或 Commit：
+
+```bash
+UPSTREAM_REF=main npm run build
+UPSTREAM_REF=<commit-sha> npm run build
+```
+
+正式构建默认使用 `upstream.json` 中锁定的 Commit，确保可复现。
+
+## 翻译维护
+
+| 文件 | 内容 |
+|---|---|
+| `translations/ui.zh-CN.json` | 按钮、标题、提示、设置、弹窗等界面文字 |
+| `translations/terms.zh-CN.json` | 肌群、器械、训练类别及通用术语 |
+| `translations/exercises.zh-CN.json` | 按原始 exercise ID 映射动作名称和步骤说明 |
+| `runtime/localize.js` | WebView 文本节点、属性和动态 DOM 的翻译逻辑 |
+
+动作翻译以原始 exercise ID 为键，不修改上游动作 ID、图片路径、枚举值或训练记录结构。尚未翻译的动作保留英文原文，不猜测、不破坏数据。
+
+## 上游同步
+
+GitHub Actions 每日检查上游 main。检测到新 Commit 时，只更新 `upstream.json` 并创建同步 PR。PR 合并后，构建流程生成新的 Scriptable 文件供检查和下载。
+
+人工触发：Actions → Sync upstream → Run workflow。
+
+## 许可与署名
+
+Go2FGym 上游使用 MIT License；请保留上游作者版权声明和许可证。本仓库的汉化词典、构建脚本和本地化补丁按仓库 LICENSE 发布。动作数据来自 [free-exercise-db](https://github.com/yuhonas/free-exercise-db)，其数据集按 Public Domain / Unlicense 发布。具体归属以各上游仓库的许可证文件为准。
+
+## 当前汉化范围
+
+当前提交建立可持续同步的构建框架，并提供首批常用界面、术语和动作翻译。尚未完成的文本会保持英文回退；翻译覆盖率会随着词典完善逐步提高。
