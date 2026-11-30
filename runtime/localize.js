@@ -89,7 +89,17 @@
     var result = value;
     var hasMovement = false;
     exerciseNameRules.forEach(function (rule) {
-      var escaped = rule[0].replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  function translateString(value) {
+      var pattern = new RegExp("\\\\b" + rule[0] + "\\\\b", "ig");
+      if (pattern.test(result)) {
+        result = result.replace(pattern, rule[1]);
+        if (rule[2]) hasMovement = true;
+      }
+    });
+    if (!hasMovement) return null;
+    return result.replace(/\\s*[-–]\\s*/g, "").replace(/\\s+/g, "").trim();
+  }
+
+  function translateString(value) {
 ");
       var pattern = new RegExp("\\\\b" + escaped + "\\\\b", "ig");
       if (pattern.test(result)) {
