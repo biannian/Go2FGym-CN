@@ -25,6 +25,7 @@ source = source.replace(upstreamVersionMatch[0], "const VERSION = '" + version +
 const ui = await readJSON("translations/ui.zh-CN.json");
 const terms = await readJSON("translations/terms.zh-CN.json");
 const exercises = await readJSON("translations/exercises.zh-CN.json");
+const exerciseReport = await readJSON("dist/exercise-translation-report.json");
 const runtime = await readFile(path.join(ROOT, "runtime/localize.js"), "utf8");
 const localePayload = { locale: "zh-CN", ui, terms, exercises };
 const bootstrap = "window.__GO2FGYM_CN__ = " + JSON.stringify(localePayload) + ";\n" + runtime;
@@ -133,7 +134,7 @@ const outputSource = scriptableHeader + "\n" + header + sourceLines.slice(3).joi
 const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, outputSource, "utf8");
-await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, upstreamVersion, version, locale: "zh-CN", sourcePatches: sourceEditCount, promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
+await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, upstreamVersion, version, locale: "zh-CN", sourcePatches: sourceEditCount, promptEdits: promptEditCount, exerciseCount: exerciseReport.exerciseCount, instructionCount: exerciseReport.instructionCount, translatedInstructionCount: exerciseReport.translatedInstructionCount, instructionCoveragePercent: exerciseReport.instructionCoveragePercent, fullyTranslatedExercises: exerciseReport.fullyTranslatedExercises, partiallyTranslatedExercises: exerciseReport.partiallyTranslatedExercises, untranslatedInstructionExercises: exerciseReport.untranslatedInstructionExercises, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
 releases.script = "dist/Go2FGym-CN.js";
 const previousReleases = Array.isArray(releases.releases) ? releases.releases : [];
 if (!previousReleases.some((item) => item && item.version === version)) {
@@ -150,4 +151,4 @@ if (!previousReleases.some((item) => item && item.version === version)) {
   await writeFile(path.join(ROOT, "releases.json"), JSON.stringify(releases, null, 2) + "\n", "utf8");
 }
 console.log("Built:", output);
-console.log("Script version:", version, "| upstream version:", upstreamVersion, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
+console.log("Script version:", version, "| upstream version:", upstreamVersion, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise names:", exerciseReport.exerciseNamesTranslated, "| instruction coverage:", exerciseReport.instructionCoveragePercent + "%");
