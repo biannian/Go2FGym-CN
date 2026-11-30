@@ -65,7 +65,7 @@ UPSTREAM_REF=<commit-sha> npm run build
 
 ## 上游同步
 
-GitHub Actions 每日检查上游 main。检测到新 Commit 时，只更新 `upstream.json` 并创建同步 PR。PR 合并后，构建流程生成新的 Scriptable 文件供检查和下载。
+GitHub Actions 每日检查上游 main。检测到新 Commit 时，更新 `upstream.json` 和独立的中文版 `scriptVersion`，并创建同步 PR。PR 合并后，构建流程先生成并验证 Scriptable 文件，再将新 bundle 与 `releases.json` 一起发布，避免应用内更新器先看到新版本号、却下载到旧脚本。
 
 人工触发：Actions → Sync upstream → Run workflow。
 
