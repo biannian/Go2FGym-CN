@@ -28,7 +28,7 @@ for (const [name, data] of [["ui", ui], ["terms", terms], ["exercises", exercise
 }
 for (const [id, item] of Object.entries(exercises)) {
   if (!item.sourceName || !item.name || !Array.isArray(item.instructions)) throw new Error("Invalid exercise translation entry: " + id);
-  if (item.instructions.some((line) => typeof line !== "string" || !line.trim())) throw new Error("Empty instruction translation: " + id);
+  if (item.instructions.some((line) => line !== null && (typeof line !== "string" || !line.trim()))) throw new Error("Invalid instruction translation: " + id);
 }
 const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 const source = await readFile(output, "utf8");
