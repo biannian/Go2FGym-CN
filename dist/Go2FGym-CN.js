@@ -2,6 +2,7 @@
 // These must be at the very top of the file. Do not edit.
 // icon-color: red; icon-glyph: dumbbell;
 // Go2FGym-CN localization build
+// Script version: 1.25.0.1
 // Upstream: gadominas/Go2FGym@240855b991e9c9fa0cb82424ee7aa82b8b398c2a (Go2FGym 1.25.0)
 // Localization: zh-CN
 
@@ -49,10 +50,10 @@ const AI_INVITE = {
 
 // ---------------------------------------------------------------- version
 // This build's version. When releasing, bump it and add a matching entry to releases.json.
-const VERSION = '1.25.0';
+const VERSION = '1.25.0.1';
 const APP_ID = 'go2fgym';   // unique per app, never changes
-const REPO_RAW = 'https://raw.githubusercontent.com/gadominas/Go2FGym/main/';
-const SCRIPT_FILE = 'Go2FGym.js';   // the script's file name in the repository
+const REPO_RAW = 'https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/';
+const SCRIPT_FILE = 'dist/Go2FGym-CN.js';   // generated Chinese bundle path
 const UPDATE_SNOOZE_MS = 2 * 24 * 3600 * 1000;   // "Later" = 2 days
 const KC_UPDATE_SNOOZE = 'go2fgym-update-snooze';   // Keychain key, unique per app
 // In a native shell (BuildIt) new versions come from the App Store or TestFlight, never from GitHub (Step 8).
@@ -966,7 +967,7 @@ async function aiCoach(p) {
 const WIDGET = {
   name: ['Go2', 'F', 'Gym'],              // as on the launch screen: plain part, highlighted part, optional rest
   accent: '#A3E635',                      // the logo's focal colour (the launch screen's --sp-accent)
-  icon: REPO_RAW + 'docs/icon-1024.png',  // the app icon, cached on the phone after the first fetch
+  icon: 'https://raw.githubusercontent.com/gadominas/Go2FGym/main/docs/icon-1024.png',  // the app icon, cached on the phone after the first fetch
   words: { open: '点击打开', nothing: '暂无训练记录', updated: '更新于', yesterday: '昨天' },   // in the app's language
 };
 // Brand colours, the same in every app and in light and dark mode: the logo tile's ground and lines.
