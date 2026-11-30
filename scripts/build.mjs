@@ -50,10 +50,10 @@ if (promptEditCount === 0) throw new Error("No known English AI prompt anchors f
 
 const versionMatch = source.match(/const VERSION = ['\"]([^'\"]+)['\"]/);
 const version = versionMatch ? versionMatch[1] : upstream.version || "unknown";
-const header = "// Go2FGym-CN localization build\\n// Upstream: " + upstream.repository + "@" + ref + " (Go2FGym " + version + ")\\n// Localization: zh-CN\\n";
+const header = "// Go2FGym-CN localization build\n// Upstream: " + upstream.repository + "@" + ref + " (Go2FGym " + version + ")\n// Localization: zh-CN\n";
 const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, header + source, "utf8");
-await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, version, locale: "zh-CN", promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\\n", "utf8");
+await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, version, locale: "zh-CN", promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
 console.log("Built:", output);
 console.log("Upstream version:", version, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
