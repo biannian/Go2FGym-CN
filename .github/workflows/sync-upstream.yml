@@ -1,0 +1,32 @@
+name: Sync upstream
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check upstream and update pinned SHA
+        run: node scripts/sync-upstream.mjs
+      - name: Open or update synchronization PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/sync-upstream
+          delete-branch: true
+          commit-message: 'chore: sync upstream Go2FGym commit'
+          title: 'chore: sync upstream Go2FGym'
+          body: |
+            This automated PR updates the pinned upstream Go2FGym commit.
+
+            The localization build will run against the new upstream source. Review the build and translation changes before merging.
+          labels: upstream-sync
