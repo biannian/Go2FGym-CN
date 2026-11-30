@@ -29,4 +29,3 @@ jobs:
             This automated PR updates the pinned upstream Go2FGym commit.
 
             The localization build will run against the new upstream source. Review the build and translation changes before merging.
-          labels: upstream-sync
