@@ -1,0 +1,15 @@
+{
+  "name": "go2fgym-cn",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Simplified Chinese localization overlay for Go2FGym Scriptable",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "build:verify": "npm run build && npm run verify"
+  }
+}
