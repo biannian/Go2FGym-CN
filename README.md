@@ -24,8 +24,7 @@
 需要 Node.js 20 或更高版本，无第三方 npm 依赖。
 
 ```bash
-npm run build
-npm run verify
+npm run build:verify
 ```
 
 生成文件：`dist/Go2FGym-CN.js`。main 分支会由 GitHub Actions 自动发布构建产物，也可以直接使用 [最新 Scriptable 脚本](https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/dist/Go2FGym-CN.js)。
@@ -58,7 +57,12 @@ UPSTREAM_REF=<commit-sha> npm run build
 |---|---|
 | `translations/ui.zh-CN.json` | 按钮、标题、提示、设置、弹窗等界面文字 |
 | `translations/terms.zh-CN.json` | 肌群、器械、训练类别及通用术语 |
-| `translations/exercises.zh-CN.json` | 按原始 exercise ID 映射动作名称和步骤说明 |
+| `translations/exercises.zh-CN.json` | 自动生成的 876 个动作名称与逐步翻译映射 |
+| `translations/exercises-manual.zh-CN.json` | 人工校对的完整动作步骤翻译 |
+| `translations/exercise-name-overrides.zh-CN.json` | 复杂动作名称的人工译名 |
+| `translations/exercise-name-tokens.zh-CN.json` | 动作名称组合词典 |
+| `translations/instructions.zh-CN.json` | 高频重复教学句翻译 |
+| `exercise-data.json` | 固定版本的动作数据库来源与 Commit |
 | `runtime/localize.js` | WebView 文本节点、属性和动态 DOM 的翻译逻辑 |
 
 动作翻译以原始 exercise ID 为键，不修改上游动作 ID、图片路径、枚举值或训练记录结构。尚未翻译的动作保留英文原文，不猜测、不破坏数据。
@@ -75,4 +79,4 @@ Go2FGym 上游使用 MIT License；请保留上游作者版权声明和许可证
 
 ## 当前汉化范围
 
-当前构建基于 Go2FGym 1.25.0，包含 237 条界面翻译、44 条肌群/器械/类别术语、16 个完整动作名称及步骤翻译；对常见英文动作命名提供规则化中文回退。主界面和常用桌面/锁屏 Widget 标签已接入中文层。其余尚未人工翻译的动作步骤、少数动态文案和日期格式仍可能显示英文，后续按模块补齐。
+当前构建基于 Go2FGym 1.25.0，包含 237 条界面翻译、46 条肌群/器械/类别术语，以及 free-exercise-db 的 876/876 个动作中文名称。首轮已翻译 713/3738 条教学步骤（19.1%），其中 18 个动作的步骤完整汉化、411 个动作至少有部分步骤已翻译；尚未覆盖的步骤会保留英文原文，不会显示机器拼接的半句。主界面和常用桌面/锁屏 Widget 标签也已接入中文层。后续继续按动作类别完善剩余步骤，并人工校对少数专业动作译名。
