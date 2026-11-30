@@ -6,6 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJSON = async (name) => JSON.parse(await readFile(path.join(ROOT, name), "utf8"));
 const upstream = await readJSON("upstream.json");
 const packageConfig = await readJSON("package.json");
+const releases = await readJSON("releases.json");
 const ref = process.env.UPSTREAM_REF || upstream.commit;
 if (!ref) throw new Error("upstream.json must pin a commit or UPSTREAM_REF must be set.");
 
@@ -133,5 +134,20 @@ const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, outputSource, "utf8");
 await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, upstreamVersion, version, locale: "zh-CN", sourcePatches: sourceEditCount, promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
+releases.script = "dist/Go2FGym-CN.js";
+const previousReleases = Array.isArray(releases.releases) ? releases.releases : [];
+if (!previousReleases.some((item) => item && item.version === version)) {
+  const release = {
+    version,
+    title: "Go2FGym-CN " + version,
+    highlights: [
+      { title: "同步上游 Go2FGym " + upstreamVersion },
+      { title: "完善简体中文界面与训练术语" },
+      { title: "保留原有训练数据、设置与 AI 配置" }
+    ]
+  };
+  releases.releases = [release].concat(previousReleases.filter((item) => item && item.version !== version)).slice(0, 20);
+  await writeFile(path.join(ROOT, "releases.json"), JSON.stringify(releases, null, 2) + "\n", "utf8");
+}
 console.log("Built:", output);
 console.log("Script version:", version, "| upstream version:", upstreamVersion, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
