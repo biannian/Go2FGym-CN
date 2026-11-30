@@ -8,9 +8,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "npm run generate:exercises && node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",
-    "build:verify": "npm run generate:exercises && npm run build && npm run verify",
+    "build:verify": "npm run build && npm run verify",
     "generate:exercises": "node scripts/generate-exercise-translations.mjs"
   },
   "scriptVersion": "1.25.0.1"
