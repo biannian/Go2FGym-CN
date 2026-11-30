@@ -47,7 +47,18 @@ const langAnchor = '<html lang="en"';
 if (!source.includes(langAnchor)) throw new Error("Expected HTML language anchor was not found.");
 source = source.replace(langAnchor, '<html lang="zh-CN"');
 
+const searchRuntime = await readFile(path.join(ROOT, "runtime/search.js"), "utf8");
 const sourceEdits = [
+  {
+    name: "bilingual search helper",
+    from: "  function listItems() {",
+    to: searchRuntime + "\n  function listItems() {"
+  },
+  {
+    name: "bilingual exercise matching",
+    from: ".filter((e) => !q || e.n.toLowerCase().includes(q))",
+    to: ".filter((e) => exerciseMatches(e, q, window.__GO2FGYM_CN__))"
+  },
   {
     name: "Chinese update repository",
     from: "const REPO_RAW = 'https://raw.githubusercontent.com/gadominas/Go2FGym/main/';",
