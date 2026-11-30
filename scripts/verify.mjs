@@ -44,5 +44,6 @@ if (!source.includes("const APP_ID = 'go2fgym'")) throw new Error("The upstream 
 if (!source.includes("const REPO_RAW = 'https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/';")) throw new Error("In-app updates must point to the Chinese repository.");
 if (!source.includes("const SCRIPT_FILE = 'dist/Go2FGym-CN.js';")) throw new Error("In-app updates must download the generated Chinese bundle.");
 if (releases.script !== "dist/Go2FGym-CN.js") throw new Error("releases.json must point to the generated Chinese bundle.");
+if (!Array.isArray(releases.releases) || !releases.releases.some((item) => item && item.version === info.version)) throw new Error("releases.json must include the successfully built version.");
 console.log("Verified Go2FGym-CN", info.version, "| upstream", info.upstreamVersion, "from", info.ref, "| source patches:", info.sourcePatches, "| prompt edits:", info.promptEdits);
 console.log("UI:", Object.keys(ui).length, "| terms:", Object.keys(terms).length, "| exercises:", Object.keys(exercises).length, "| bytes:", (await stat(output)).size);
