@@ -1,9 +1,9 @@
-// Go2FGym-CN localization build
-// Upstream: gadominas/Go2FGym@240855b991e9c9fa0cb82424ee7aa82b8b398c2a (Go2FGym 1.25.0)
-// Localization: zh-CN
 // Variables used by Scriptable.
 // These must be at the very top of the file. Do not edit.
 // icon-color: red; icon-glyph: dumbbell;
+// Go2FGym-CN localization build
+// Upstream: gadominas/Go2FGym@240855b991e9c9fa0cb82424ee7aa82b8b398c2a (Go2FGym 1.25.0)
+// Localization: zh-CN
 
 /*
  * Go2FGym — "Go to the f***g gym". Offline home-gym exercise library and
