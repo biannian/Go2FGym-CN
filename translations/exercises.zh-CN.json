@@ -3,24 +3,24 @@
     "sourceName": "3/4 Sit-Up",
     "name": "四分之三仰卧起坐",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "仰卧地面，固定双脚，双膝弯曲。",
+      "双手放在头后或头部两侧，背部贴地，作为起始姿势。",
+      "屈髋并卷曲脊柱，将躯干抬向膝部。",
+      "顶端躯干与地面垂直，再缓慢下降至全程的四分之三处。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "90_90_Hamstring": {
     "sourceName": "90/90 Hamstring",
-    "name": "90/90腘绳肌拉伸",
+    "name": "90/90腘绳肌动态拉伸",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "仰卧，一条腿伸直平放。",
+      "另一侧髋关节和膝关节均屈曲90°，必要时用手扶住大腿，作为起始姿势。",
+      "向上伸直小腿，顶端短暂停顿，再回到起始姿势。",
+      "重复10–20次，换另一条腿。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Ab_Crunch_Machine": {
     "sourceName": "Ab Crunch Machine",
@@ -46,24 +46,24 @@
   },
   "Adductor": {
     "sourceName": "Adductor",
-    "name": "大腿内收肌拉伸",
+    "name": "泡沫轴大腿内收肌放松",
     "instructions": [
-      null,
-      null,
-      null
+      "俯卧，将一侧大腿放在泡沫轴上。",
+      "转动腿部，使泡沫轴接触大腿内侧，在可耐受的范围内将重量移到泡沫轴上。",
+      "尽量放松大腿内侧肌肉，在髋部与膝部之间滚动，遇到紧张点停留10–30秒。换另一侧重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Adductor_Groin": {
     "sourceName": "Adductor/Groin",
-    "name": "腹股沟拉伸",
+    "name": "辅助腹股沟拉伸",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "仰卧，双脚向上抬起。",
+      "请同伴扶住双脚或踝部，在可控范围内向两侧打开双腿，作为起始姿势。",
+      "尝试并拢双腿，保持至少10秒，由同伴提供适度阻力，使双腿不移动。",
+      "放松腿部肌肉，让同伴缓慢将双腿向外打开至舒适的拉伸幅度。及时告知同伴拉伸程度，避免过度拉伸或受伤。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Advanced_Kettlebell_Windmill": {
     "sourceName": "Advanced Kettlebell Windmill",
@@ -80,24 +80,24 @@
     "sourceName": "Air Bike",
     "name": "仰卧交替蹬车卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      "左右交替进行，直到两侧均完成建议次数。"
+      "仰卧地面，下背部贴地，双手放在头部两侧。不要拉扯颈部，将肩部抬离地面进入卷腹姿势。",
+      "抬起双膝，使大腿大致垂直于地面、小腿与地面平行。",
+      "缓慢模拟蹬车动作，右腿向前伸展，左膝向内收，同时呼气向左侧卷腹，使右肘靠近左膝。",
+      "吸气，回到起始姿势。",
+      "换另一侧，左肘靠近右膝，同时呼气。",
+      "左右交替，直至两侧完成建议次数。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "All_Fours_Quad_Stretch": {
     "sourceName": "All Fours Quad Stretch",
     "name": "四点跪姿股四头肌拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "双手双膝支撑地面，抬起一侧小腿，用手握住该侧脚部。",
+      "握住脚或踝关节，保持膝关节屈曲，拉伸股四头肌及髋屈肌。",
+      "轻轻伸髋，使髋部朝地面方向移动，保持10–20秒后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Alternate_Hammer_Curl": {
     "sourceName": "Alternate Hammer Curl",
@@ -114,15 +114,15 @@
   },
   "Alternate_Heel_Touchers": {
     "sourceName": "Alternate Heel Touchers",
-    "name": "交替摸脚跟",
+    "name": "交替摸脚跟卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null
+      "仰卧地面，双膝弯曲，双脚踩地，间距约45–60厘米，双臂伸直置于身体两侧。",
+      "呼气，向右前方卷腹约8–10厘米，右手触碰右脚跟，保持收缩一秒。",
+      "吸气，缓慢回到起始姿势。",
+      "呼气，向左前方卷腹约8–10厘米，左手触碰左脚跟并停留一秒，再吸气还原。左右各一次算一次。",
+      "左右交替至规定次数。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Alternate_Incline_Dumbbell_Curl": {
     "sourceName": "Alternate Incline Dumbbell Curl",
@@ -225,30 +225,30 @@
     "sourceName": "Ankle Circles",
     "name": "踝关节绕环",
     "instructions": [
-      null,
-      null,
-      null
+      "扶住深蹲架等稳固物体保持平衡。",
+      "将右脚抬离地面约5厘米，以大脚趾画圈带动踝关节旋转，一圈算一次，保持自然呼吸。",
+      "右脚完成后，换左脚重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Ankle_On_The_Knee": {
     "sourceName": "Ankle On The Knee",
     "name": "仰卧4字臀部拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "仰卧，屈膝，双脚踩地。",
+      "将一侧脚踝搭在另一侧膝盖上。",
+      "双手抱住下方腿的大腿或膝部，将双腿拉向胸前，放松颈肩。保持10–20秒后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Anterior_Tibialis-SMR": {
     "sourceName": "Anterior Tibialis-SMR",
     "name": "胫骨前肌筋膜放松",
     "instructions": [
-      null,
-      null
+      "坐在地面，双膝弯曲，双脚踩地。",
+      "使用肌肉按摩滚轮或滚棒，对小腿前外侧肌肉施加适度压力。从膝下滚动至踝上，避开骨性突起，紧张点停留10–30秒，换侧重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Anti-Gravity_Press": {
     "sourceName": "Anti-Gravity Press",
@@ -265,11 +265,11 @@
     "sourceName": "Arm Circles",
     "name": "手臂绕环",
     "instructions": [
-      null,
-      null,
-      null
+      "站立，双臂向两侧伸直，与地面平行、与躯干呈90°。",
+      "双臂缓慢画直径约30厘米的圆，保持自然呼吸。",
+      "持续约10秒，然后反方向绕环。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Arnold_Dumbbell_Press": {
     "sourceName": "Arnold Dumbbell Press",
@@ -769,37 +769,37 @@
   },
   "Behind_Head_Chest_Stretch": {
     "sourceName": "Behind Head Chest Stretch",
-    "name": "头后胸部拉伸",
+    "name": "辅助头后胸部拉伸",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "坐直于地面，同伴站在身后。",
+      "双手放于头后，肘部向后打开，由同伴扶住双肘。",
+      "保持双手在头后，轻轻尝试向前收肘至少10秒，同伴提供阻力使肘部保持不动。",
+      "放松肌肉，由同伴轻轻向后拉肘至舒适幅度。及时沟通，避免过度拉伸。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Bench_Dips": {
     "sourceName": "Bench Dips",
     "name": "凳上臂屈伸",
     "instructions": [
-      null,
-      "吸气并屈肘缓慢下降身体，直到上臂与前臂夹角略小于90°。整个动作中肘部尽量靠近身体，前臂始终朝下。",
-      null,
+      "背对稳固训练凳，双手约与肩同宽撑住凳边，双臂伸直，双腿向前伸展。",
+      "吸气，屈肘缓慢下降身体，原动作建议肘部夹角略小于90°；以肩部舒适、能够控制的幅度为限，肘部靠近身体，前臂朝下。",
+      "收缩肱三头肌，伸肘将身体推回起始姿势。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Bench_Jump": {
     "sourceName": "Bench Jump",
-    "name": "凳上跳跃",
+    "name": "越凳跳",
     "instructions": [
-      null,
-      null,
-      "从当前位置快速发力，通过伸展髋、膝、踝关节尽可能向上跳起，同时向前上方摆臂。",
-      null,
-      null
+      "在身体前方约30–60厘米处放置稳固箱凳，双脚与肩同宽站立。",
+      "略微下蹲准备起跳，同时向后摆臂。",
+      "快速伸展髋、膝、踝关节向上跳起，双臂向前上方摆动。",
+      "跳过箱凳，屈膝落地，用双腿缓冲冲击。",
+      "转身面向相反方向，跳回箱凳另一侧。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Bench_Press_-_Powerlifting": {
     "sourceName": "Bench Press - Powerlifting",
@@ -875,15 +875,15 @@
   },
   "Bent-Knee_Hip_Raise": {
     "sourceName": "Bent-Knee Hip Raise",
-    "name": "屈膝抬髋",
+    "name": "屈膝反向卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "仰卧地面，双臂放于身体两侧。",
+      "双膝弯曲约75°，双脚抬离地面约5厘米。",
+      "保持屈膝角度，收缩下腹，将膝盖拉向身体，同时骨盆后卷使臀部离地。呼气，终点双膝位于胸部上方。",
+      "顶端收腹一秒，吸气缓慢还原，全程控制动作。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Bent_Over_Barbell_Row": {
     "sourceName": "Bent Over Barbell Row",
@@ -982,7 +982,7 @@
     "sourceName": "Bicycling",
     "name": "骑行",
     "instructions": [
-      "首先坐上健身车，并根据身高调整座椅。"
+      "坐上自行车，根据身高调整座椅高度。"
     ],
     "instructionStatus": "complete"
   },
@@ -990,8 +990,8 @@
     "sourceName": "Bicycling, Stationary",
     "name": "固定式健身车",
     "instructions": [
-      "首先坐上健身车，并根据身高调整座椅。",
-      "从菜单中选择所需模式，必要时先踩踏启动。可使用手动模式或选择预设程序。通常可输入年龄和体重来估算运动消耗；训练过程中可调整阻力，也可握住把手监测心率，帮助控制训练强度。"
+      "坐上健身车，根据身高调整座椅高度。",
+      "选择所需训练模式，必要时先踩踏启动设备。可选手动模式或预设程序；通常可输入年龄和体重估算热量消耗。训练中可调整阻力，并通过把手上的心率传感器辅助控制强度。"
     ],
     "instructionStatus": "complete"
   },
@@ -1008,26 +1008,26 @@
   },
   "Body-Up": {
     "sourceName": "Body-Up",
-    "name": "反向撑体",
+    "name": "前臂支撑转直臂支撑",
     "instructions": [
-      null,
-      null,
-      null,
+      "进入前臂平板支撑姿势，脚尖和前臂撑地，躯干保持直线，前臂间距约与肩同宽。",
+      "手掌用力撑地，同时伸展肘关节，将身体推起，保持躯干稳定。",
+      "控制屈肘，缓慢将前臂放回地面。",
       "重复动作。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Body_Tricep_Press": {
     "sourceName": "Body Tricep Press",
-    "name": "自重肱三头肌推举",
+    "name": "自重肱三头肌臂屈伸",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null
+      "将横杆稳固固定在胸部高度。",
+      "双手与肩同宽握杆，后退约1–2米，双脚并拢、双臂伸直，使身体斜靠横杆。",
+      "屈肘，将身体缓慢向横杆靠近。",
+      "短暂停顿，再伸肘回到起始姿势。",
+      "熟练掌握自重版本后，原动作建议可在肩上增加链条负重。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Bodyweight_Flyes": {
     "sourceName": "Bodyweight Flyes",
@@ -1100,13 +1100,13 @@
   },
   "Bottoms_Up": {
     "sourceName": "Bottoms Up",
-    "name": "壶铃底朝上",
+    "name": "仰卧举腿抬臀",
     "instructions": [
-      null,
-      null,
-      "短暂停顿后，回到起始位置。"
+      "仰卧地面，双腿伸直，双臂放在身体两侧。",
+      "屈髋屈膝将双膝收向胸部，再向上伸直双腿至垂直地面；卷动骨盆并抬高臀部，使其离地。",
+      "短暂停顿后回到起始姿势。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Box_Jump_Multiple_Response": {
     "sourceName": "Box Jump (Multiple Response)",
@@ -1168,10 +1168,10 @@
     "sourceName": "Brachialis-SMR",
     "name": "肱肌筋膜放松",
     "instructions": [
-      null,
-      null
+      "侧卧，上臂外侧贴住泡沫轴，上臂与躯干大致处于同一直线。",
+      "抬高髋部，以手臂和双脚支撑体重，在可耐受范围内保持10–30秒，随后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Bradford_Rocky_Presses": {
     "sourceName": "Bradford/Rocky Presses",
@@ -1188,25 +1188,25 @@
   },
   "Butt-Ups": {
     "sourceName": "Butt-Ups",
-    "name": "臀部上抬",
+    "name": "前臂支撑提臀",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "进入前臂平板支撑姿势，前臂和肘部撑地，肘关节弯曲90°。",
+      "背部略微向上拱起，而不是完全保持直线。",
+      "呼气，收紧腹肌，将臀部向上抬高，缩短肋骨与髋部之间的距离，形成高位支撑姿势。",
+      "吸气，缓慢下降回起始姿势，避免腰部下塌。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Butt_Lift_Bridge": {
     "sourceName": "Butt Lift (Bridge)",
     "name": "臀桥",
     "instructions": [
-      null,
-      null,
+      "仰卧地面，双臂置于身体两侧，双膝弯曲，双脚约与肩同宽。",
+      "呼气，主要通过脚跟蹬地抬高髋部，保持背部稳定，顶端停留一秒。",
       "吸气，缓慢回到起始姿势。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Butterfly": {
     "sourceName": "Butterfly",
@@ -1580,30 +1580,30 @@
     "sourceName": "Calf Stretch Elbows Against Wall",
     "name": "靠墙小腿拉伸（肘撑墙）",
     "instructions": [
-      null,
-      null,
-      null
+      "面向墙壁站立，距离约60厘米。",
+      "身体前倾，双前臂撑墙。",
+      "尽量保持脚跟贴地，保持10–20秒。可通过调整与墙壁的距离改变拉伸强度。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Calf_Stretch_Hands_Against_Wall": {
     "sourceName": "Calf Stretch Hands Against Wall",
     "name": "靠墙小腿拉伸（手撑墙）",
     "instructions": [
-      null,
-      null,
-      null
+      "面向墙壁站立，距墙约1米，双脚前后分开。",
+      "向前倾，双手撑墙，使后侧脚跟、髋部和头部大致保持直线。",
+      "尽量保持后侧脚跟贴地，保持10–20秒后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Calves-SMR": {
     "sourceName": "Calves-SMR",
-    "name": "小腿自我肌筋膜放松",
+    "name": "泡沫轴小腿放松",
     "instructions": [
-      null,
-      null
+      "坐在地面，将泡沫轴置于一侧小腿下方，另一条腿可交叠在其上方，也可踩地分担重量。",
+      "双手撑地，抬起臀部，使适度体重压在小腿肌肉上。从膝下滚至踝上，紧张点停留10–30秒，换侧重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Car_Deadlift": {
     "sourceName": "Car Deadlift",
@@ -1639,13 +1639,13 @@
   },
   "Cat_Stretch": {
     "sourceName": "Cat Stretch",
-    "name": "猫式拉伸",
+    "name": "猫式伸展",
     "instructions": [
-      null,
-      null,
-      null
+      "双手双膝撑地。",
+      "收紧腹部，将脊柱、下背部和肩部向上拱起，颈部自然放松，头部下垂。",
+      "保持15秒。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Catch_and_Overhead_Throw": {
     "sourceName": "Catch and Overhead Throw",
@@ -1681,22 +1681,22 @@
     "sourceName": "Chair Leg Extended Stretch",
     "name": "坐姿伸腿拉伸",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "坐直在椅子上，双手抓住座椅两侧。",
+      "抬起一条腿，伸膝的同时勾起脚尖。",
+      "缓慢将该腿向外移动至可控幅度，再收回中央并放下。",
+      "换另一条腿重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Chair_Lower_Back_Stretch": {
     "sourceName": "Chair Lower Back Stretch",
-    "name": "坐姿下背部拉伸",
+    "name": "坐姿下背部侧向拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "坐直在椅子上。",
+      "一侧手臂举过头顶，躯干向另一侧弯曲，空闲的手可扶住椅子。",
+      "保持10秒，换侧重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Chair_Squat": {
     "sourceName": "Chair Squat",
@@ -1715,20 +1715,20 @@
     "sourceName": "Chair Upper Body Stretch",
     "name": "坐姿上身拉伸",
     "instructions": [
-      null,
-      null
+      "坐在椅子边缘，双手向后握住椅背。",
+      "伸直双臂，保持背部挺直，身体向前移动直到感到拉伸，保持20–30秒。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Chest_And_Front_Of_Shoulder_Stretch": {
     "sourceName": "Chest And Front Of Shoulder Stretch",
     "name": "胸部及肩前侧拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "双腿并拢站立，双手持训练杆或木棍。",
+      "握距略宽于肩，掌心向下，将杆持于身体前方。",
+      "小心地将杆向上抬起并移至头后，只在肩关节舒适的活动范围内进行。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Chest_Push_from_3_point_stance": {
     "sourceName": "Chest Push from 3 point stance",
@@ -1775,21 +1775,21 @@
     "sourceName": "Chest Stretch on Stability Ball",
     "name": "健身球胸部拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "在健身球旁双手双膝撑地。",
+      "将一侧肘部放在球上，手臂向身体侧方打开。",
+      "保持肘部在球上，将躯干缓慢下沉至地面方向，保持20–30秒，换另一侧重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Childs_Pose": {
     "sourceName": "Child's Pose",
-    "name": "婴儿式体式",
+    "name": "婴儿式",
     "instructions": [
-      null,
-      null,
-      null
+      "双手双膝撑地，双手向前移动。",
+      "臀部向后下沉至脚跟方向，手臂沿地面向前延伸，拉伸脊柱。",
+      "臀部坐稳后，将双手移至脚旁并放松，让呼吸带动背部起伏，额头放在地面。膝关节有问题时避免该姿势。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Chin-Up": {
     "sourceName": "Chin-Up",
@@ -1805,12 +1805,12 @@
   },
   "Chin_To_Chest_Stretch": {
     "sourceName": "Chin To Chest Stretch",
-    "name": "下巴贴胸拉伸",
+    "name": "下巴贴胸颈部拉伸",
     "instructions": [
-      null,
-      null
+      "坐在地面。",
+      "双手交扣放于头后，拇指朝下、肘部朝前，轻轻引导头部向下，使下巴靠近胸部，保持20–30秒，避免用力拉扯颈部。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Circus_Bell": {
     "sourceName": "Circus Bell",
@@ -1907,16 +1907,16 @@
   },
   "Clock_Push-Up": {
     "sourceName": "Clock Push-Up",
-    "name": "时钟俯卧撑",
+    "name": "时钟式爆发俯卧撑",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "俯身，双手和脚尖撑地。",
+      "双臂伸直，双手约与肩同宽，身体保持直线。",
+      "屈肘下降，使胸部靠近地面。",
+      "底端快速伸肘推起身体，使双手离地并向侧方移动约30–45厘米。",
+      "向上发力时，将外侧脚向移动方向的反侧调整；离地时将身体转动约30°，准备下一次动作。",
+      "回到支撑姿势，沿圆周重复，直至回到初始方向。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Close-Grip_Barbell_Bench_Press": {
     "sourceName": "Close-Grip Barbell Bench Press",
@@ -1995,12 +1995,12 @@
     "sourceName": "Close-Grip Push-Up off of a Dumbbell",
     "name": "哑铃支撑窄距俯卧撑",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "双手撑在稳固直立的哑铃上，以手和脚尖支撑体重，躯干稳定，肘部靠近身体，双臂伸直。",
+      "吸气，屈肘降低身体，保持身体直线，避免臀部抬高或下沉。",
+      "呼气，伸肘将身体推回起始姿势。",
+      "顶端短暂停顿后，按规定次数重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Close-Grip_Standing_Barbell_Curl": {
     "sourceName": "Close-Grip Standing Barbell Curl",
@@ -2016,13 +2016,13 @@
   },
   "Cocoons": {
     "sourceName": "Cocoons",
-    "name": "收腹抱膝",
+    "name": "收腹抱膝卷腹",
     "instructions": [
-      null,
-      null,
-      "短暂停顿后，回到起始位置。"
+      "仰卧地面，双腿伸直，双臂向头后伸展。",
+      "将双膝收向胸部，卷动骨盆使臀部离地，同时卷曲脊柱，将双臂从头后向前摆动，完成卷腹。",
+      "短暂停顿后回到起始姿势。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Conans_Wheel": {
     "sourceName": "Conan's Wheel",
@@ -2047,15 +2047,15 @@
   },
   "Cross-Body_Crunch": {
     "sourceName": "Cross-Body Crunch",
-    "name": "交叉身体卷腹",
+    "name": "交叉卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null
+      "仰卧地面，双膝弯曲约60°。",
+      "双脚踩地，双手轻放头后。",
+      "呼气，卷腹并将右肩和右肘转向身体左侧，同时将左膝收向左肩。尝试让右肘靠近左膝，重点是腹肌收缩和肩部抬起，而非只移动肘部。",
+      "吸气缓慢还原，再用左肘与右膝重复。",
+      "左右交替至规定次数。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Cross_Body_Hammer_Curl": {
     "sourceName": "Cross Body Hammer Curl",
