@@ -52,6 +52,55 @@
     return value;
   }
 
+  var exerciseNameRules = [
+    ["Romanian Deadlift", "罗马尼亚硬拉", true], ["Triceps Pushdown", "肱三头肌绳索下压", true],
+    ["Rear Delt Fly", "反向飞鸟", true], ["Reverse Fly", "反向飞鸟", true],
+    ["Lateral Raise", "侧平举", true], ["Front Raise", "前平举", true], ["Calf Raise", "提踵", true],
+    ["Leg Extension", "腿屈伸", true], ["Leg Curl", "腿弯举", true], ["Leg Press", "腿举", true],
+    ["Shoulder Press", "肩推", true], ["Chest Press", "胸推", true], ["Bench Press", "卧推", true],
+    ["Cable Crossover", "绳索夹胸", true], ["Chest Fly", "胸部飞鸟", true],
+    ["Hip Thrust", "臀推", true], ["Glute Bridge", "臀桥", true],
+    ["Russian Twist", "俄罗斯转体", true], ["Mountain Climber", "登山跑", true],
+    ["Jumping Jack", "开合跳", true], ["Box Jump", "箱跳", true], ["Good Morning", "早安式体前屈", true],
+    ["Chin-Up", "反手引体向上", true], ["Chin Up", "反手引体向上", true],
+    ["Pull-Up", "引体向上", true], ["Pull Up", "引体向上", true],
+    ["Push-Up", "俯卧撑", true], ["Pushups", "俯卧撑", true],
+    ["Back Extension", "背部伸展", true], ["Triceps Extension", "肱三头肌伸展", true],
+    ["Deadlift", "硬拉", true], ["Squat", "深蹲", true], ["Row", "划船", true],
+    ["Curl", "弯举", true], ["Flyes", "飞鸟", true], ["Fly", "飞鸟", true],
+    ["Pushdown", "下压", true], ["Pulldown", "下拉", true], ["Pull Down", "下拉", true],
+    ["Lunge", "弓步蹲", true], ["Shrug", "耸肩", true], ["Plank", "平板支撑", true],
+    ["Crunches", "卷腹", true], ["Crunch", "卷腹", true], ["Sit-Up", "仰卧起坐", true],
+    ["Dip", "臂屈伸", true], ["Kickback", "后踢", true], ["Leg Raise", "抬腿", true],
+    ["Dumbbell", "哑铃", false], ["Barbell", "杠铃", false], ["Kettlebell", "壶铃", false],
+    ["Smith Machine", "史密斯机", false], ["Resistance Band", "弹力带", false],
+    ["Cable", "绳索", false], ["Machine", "器械", false], ["Bodyweight", "徒手", false],
+    ["Incline", "上斜", false], ["Decline", "下斜", false], ["Seated", "坐姿", false],
+    ["Standing", "站姿", false], ["Lying", "仰卧", false], ["Bent Over", "俯身", false],
+    ["Stiff-Legged", "直腿", false], ["Close-Grip", "窄握距", false], ["Wide-Grip", "宽握距", false],
+    ["Medium-Grip", "中握距", false], ["Close Grip", "窄握距", false], ["Wide Grip", "宽握距", false],
+    ["Medium Grip", "中握距", false], ["Single-Arm", "单臂", false], ["One-Arm", "单臂", false],
+    ["Alternating", "交替", false], ["Alternate", "交替", false], ["Reverse", "反向", false],
+    ["Front", "前", false], ["Lateral", "侧", false], ["Rear", "后侧", false],
+    ["Overhead", "过顶", false], ["Hammer", "锤式", false], ["Arnold", "阿诺德", false]
+  ];
+
+  function translateExerciseName(value) {
+    var result = value;
+    var hasMovement = false;
+    exerciseNameRules.forEach(function (rule) {
+      var escaped = rule[0].replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\  function translateString(value) {
+");
+      var pattern = new RegExp("\\\\b" + escaped + "\\\\b", "ig");
+      if (pattern.test(result)) {
+        result = result.replace(pattern, rule[1]);
+        if (rule[2]) hasMovement = true;
+      }
+    });
+    if (!hasMovement) return null;
+    return result.replace(/\\s*[-–]\\s*/g, "").replace(/\\s+/g, "").trim();
+  }
+
   function translateString(value) {
     if (!value) return value;
     if (Object.prototype.hasOwnProperty.call(ui, value)) return ui[value];
@@ -87,6 +136,7 @@
       }
     }
     if (translated == null) translated = translateString(value);
+    if (translated == null && (parent.matches(".ex-name, h1.title") || parent.closest(".pv-head"))) translated = translateExerciseName(value);
     if (translated && translated !== value) {
       if (!parent.hasAttribute("data-cn-source")) parent.setAttribute("data-cn-source", value);
       var leading = raw.match(/^\s*/)[0];
