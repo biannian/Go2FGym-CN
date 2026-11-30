@@ -2083,13 +2083,13 @@
   },
   "Crossover_Reverse_Lunge": {
     "sourceName": "Crossover Reverse Lunge",
-    "name": "夹胸反向弓步蹲",
+    "name": "交叉转体反向弓步蹲",
     "instructions": [
       "双脚与肩同宽站立，作为起始姿势。",
-      null,
-      null
+      "一脚向后迈步，屈髋并弯曲前腿膝关节进行反向弓步蹲，同时将躯干转向前腿一侧。",
+      "短暂停顿后回到起始姿势，换侧交替重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Crucifix": {
     "sourceName": "Crucifix",
@@ -2104,27 +2104,27 @@
     "sourceName": "Crunch - Hands Overhead",
     "name": "双手过顶卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "仰卧地面，背部贴地，屈膝使大腿后侧与小腿夹角约60°。",
+      "双脚踩地，双臂向头顶方向伸展，双手交叠。",
+      "呼气，向前卷曲上身，使肩胛骨刚离开地面，双臂与头颈及肩部保持相对固定，不向前摆臂。顶端保持一秒。",
+      "吸气，缓慢回到起始姿势。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Crunch_-_Legs_On_Exercise_Ball": {
     "sourceName": "Crunch - Legs On Exercise Ball",
-    "name": "双腿置于健身球卷腹",
+    "name": "健身球支撑卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
+      "仰卧地面，双脚放于健身球上，双膝弯曲90°。",
+      "双脚相距约8–10厘米，脚尖向内相触。",
+      "双手轻放头部两侧，肘部收拢，不要在头后交扣手指。",
+      "将下背部贴紧地面，集中腹部发力，作为起始姿势。",
+      "呼气，控制肩部卷起约10厘米，下背部始终贴地。顶端收紧腹肌并停留一秒，避免惯性借力。",
+      "吸气，缓慢还原。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Crunches": {
     "sourceName": "Crunches",
@@ -2153,28 +2153,28 @@
   },
   "Dancers_Stretch": {
     "sourceName": "Dancer's Stretch",
-    "name": "舞者式拉伸",
+    "name": "舞者式坐姿转体拉伸",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "坐在地面。",
+      "右腿跨过左腿并屈膝，左腿伸直贴地。",
+      "左臂扶住右腿，右手撑地。",
+      "上身向右旋转，保持10–20秒，随后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Dead_Bug": {
     "sourceName": "Dead Bug",
     "name": "死虫式",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "仰卧地面，双臂向上伸直，指向天花板。",
+      "抬起双腿，髋关节及膝关节屈曲约90°。",
+      "充分呼气，使肋骨下沉、下背部贴地，骨盆后倾并收紧臀肌。全程保持这一姿势。",
+      "伸展一侧髋膝关节，将该腿伸向地面上方。",
+      "保持腰椎及骨盆位置稳定，避免腰部反弓。",
+      "保持核心收紧，将该腿收回起始姿势。",
+      "换侧交替，直到完成整组。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Deadlift_with_Bands": {
     "sourceName": "Deadlift with Bands",
@@ -2228,14 +2228,14 @@
     "sourceName": "Decline Crunch",
     "name": "下斜卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
+      "将双腿固定在下斜凳末端，仰卧凳面。",
+      "双手轻放头部两侧，肘部收拢，不要在头后交扣手指。",
+      "将下背部贴紧凳面，开始卷起肩部。",
+      "呼气并收缩腹肌，使肩部离开凳面约10厘米，下背部始终贴凳。顶端收紧腹肌一秒，避免惯性借力。",
+      "吸气，缓慢回到起始姿势。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Decline_Dumbbell_Bench_Press": {
     "sourceName": "Decline Dumbbell Bench Press",
@@ -2288,16 +2288,16 @@
   },
   "Decline_Oblique_Crunch": {
     "sourceName": "Decline Oblique Crunch",
-    "name": "下斜腹斜肌卷腹",
+    "name": "下斜侧腹卷腹",
     "instructions": [
-      "将双腿固定在下斜凳末端，然后缓慢仰卧在凳面上。",
-      null,
-      null,
-      null,
-      null,
-      null
+      "将双腿固定于下斜凳末端，缓慢仰卧。",
+      "抬起上身，使躯干与地面约呈35–45°。",
+      "一手放在头侧，另一手放于大腿。",
+      "呼气，缓慢卷起上身并向左转体，使右肘靠近左膝，顶端保持一秒。保持腹肌收紧、动作可控。",
+      "吸气，缓慢下降至起始姿势。",
+      "右侧完成规定次数后换左侧，注意转动躯干并感受顶端收缩。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Decline_Push-Up": {
     "sourceName": "Decline Push-Up",
@@ -2314,13 +2314,13 @@
     "sourceName": "Decline Reverse Crunch",
     "name": "下斜反向卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "仰卧下斜凳，双手握住凳子上端，防止身体向下滑动。",
+      "收紧腹肌，使双腿并拢并伸至与地面平行，膝盖微屈。",
+      "呼气，将双腿收向躯干，同时卷动骨盆使臀部离开凳面，终点双膝靠近胸部。",
+      "收缩保持一秒，吸气并控制双腿回到起始姿势。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Decline_Smith_Press": {
     "sourceName": "Decline Smith Press",
@@ -2380,14 +2380,14 @@
   },
   "Dips_-_Triceps_Version": {
     "sourceName": "Dips - Triceps Version",
-    "name": "肱三头肌主导双杠臂屈伸",
+    "name": "双杠臂屈伸（肱三头肌主导）",
     "instructions": [
-      null,
-      null,
-      null,
-      "按规定次数重复该动作。"
+      "双手撑住双杠，将身体支撑在杠上方，双臂接近伸直。",
+      "吸气，缓慢屈肘下降，躯干保持直立，肘部靠近身体以加强肱三头肌参与。原动作建议屈肘至90°。",
+      "呼气，收缩肱三头肌，将身体推回起始姿势。",
+      "按规定次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Donkey_Calf_Raises": {
     "sourceName": "Donkey Calf Raises",
@@ -2458,14 +2458,14 @@
   },
   "Double_Leg_Butt_Kick": {
     "sourceName": "Double Leg Butt Kick",
-    "name": "双腿部臀部踢腿",
+    "name": "双腿后踢跳",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "站立，双膝微屈。",
+      "快速屈髋屈膝略微下蹲，立即伸展双腿向上跳起。",
+      "上升时屈膝收起脚跟，尝试让脚跟靠近臀部。",
+      "落地时适度屈膝，以双腿缓冲冲击。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Downward_Facing_Balance": {
     "sourceName": "Downward Facing Balance",
@@ -2851,21 +2851,21 @@
   },
   "Dynamic_Back_Stretch": {
     "sourceName": "Dynamic Back Stretch",
-    "name": "动态背部拉伸",
+    "name": "背部动态拉伸",
     "instructions": [
-      "双脚与肩同宽站立，作为起始姿势。",
-      null
+      "双脚与肩同宽站立。",
+      "双臂伸直，从身体前方上摆5–10次，每次逐渐增加幅度，直至双臂举过头顶。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Dynamic_Chest_Stretch": {
     "sourceName": "Dynamic Chest Stretch",
-    "name": "动态胸部拉伸",
+    "name": "胸部动态拉伸",
     "instructions": [
-      null,
-      null
+      "站立，双臂向前伸直，双手并拢。",
+      "保持双臂伸直，快速向两侧后方打开，再收回前方，类似大幅度拍手。重复5–10次，逐渐加快速度，保持可控。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "EZ-Bar_Curl": {
     "sourceName": "EZ-Bar Curl",
@@ -2892,33 +2892,33 @@
   },
   "Elbow_Circles": {
     "sourceName": "Elbow Circles",
-    "name": "肘关节绕环",
+    "name": "肘部绕环",
     "instructions": [
-      null,
-      null,
-      null
+      "坐姿或站姿，双脚略微分开。",
+      "双手搭在肩上，双肘向外打开至肩部高度。",
+      "缓慢以肘部画圆，开始画圆时呼气，完成时吸气。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Elbow_to_Knee": {
     "sourceName": "Elbow to Knee",
-    "name": "肘膝",
+    "name": "肘碰膝交叉卷腹",
     "instructions": [
-      null,
-      null,
-      null
+      "仰卧，将右腿搭在屈曲的左膝上，双手放于头后，肩胛骨贴地。",
+      "卷曲脊柱并旋转躯干，使左肘靠近右膝。",
+      "回到起始姿势，完成目标次数后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Elbows_Back": {
     "sourceName": "Elbows Back",
-    "name": "肘部后拉",
+    "name": "肘部后拉胸部拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "身体直立站好。",
+      "双手放在下背部，手指向下，肘部朝外。",
+      "轻轻将双肘向后收拢，尝试使其相互靠近。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Elevated_Back_Lunge": {
     "sourceName": "Elevated Back Lunge",
@@ -2947,12 +2947,12 @@
   },
   "Elliptical_Trainer": {
     "sourceName": "Elliptical Trainer",
-    "name": "椭圆机训练器",
+    "name": "椭圆机",
     "instructions": [
-      null,
-      null
+      "踏上椭圆机，选择所需模式，可使用手动模式或预设程序。通常可输入年龄和体重估算热量消耗，部分器械可调节坡度改变强度。",
+      "可通过把手上的心率传感器辅助监控心率，保持合适强度。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Exercise_Ball_Crunch": {
     "sourceName": "Exercise Ball Crunch",
@@ -3043,13 +3043,13 @@
   },
   "Fast_Skipping": {
     "sourceName": "Fast Skipping",
-    "name": "快速跳绳",
+    "name": "快速交替跳步",
     "instructions": [
-      null,
-      null,
-      null
+      "自然站立，一脚略微向前。",
+      "采用踏步接单脚跳的节奏，右脚连续两次接左脚连续两次，左右交替。",
+      "尽量缩短腾空时间，保持脚部快速接触地面，以可控速度快速跳步。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Finger_Curls": {
     "sourceName": "Finger Curls",
@@ -3078,26 +3078,26 @@
   },
   "Flat_Bench_Leg_Pull-In": {
     "sourceName": "Flat Bench Leg Pull-In",
-    "name": "平板凳收腿",
+    "name": "平板凳收腿卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "仰卧在垫上或平板凳上，双腿伸出凳端。",
+      "双手掌心向下垫在臀部下方，或握住凳边，双腿向前伸直。",
+      "呼气，屈膝并将大腿拉向腹部，直到双膝接近胸部，保持收缩一秒。",
+      "吸气，缓慢回到起始姿势。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Flat_Bench_Lying_Leg_Raise": {
     "sourceName": "Flat Bench Lying Leg Raise",
-    "name": "平板凳仰卧抬腿",
+    "name": "平板凳仰卧举腿",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "仰卧平板凳，双腿伸出凳端。",
+      "双手掌心向下垫在臀部下方，或握住凳边。",
+      "保持双腿接近伸直、膝盖微屈，呼气将双腿抬至与地面约呈90°，顶端收缩一秒。",
+      "吸气，缓慢将双腿放回起始位置。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Flexor_Incline_Dumbbell_Curls": {
     "sourceName": "Flexor Incline Dumbbell Curls",
@@ -3146,24 +3146,24 @@
   },
   "Flutter_Kicks": {
     "sourceName": "Flutter Kicks",
-    "name": "交替打腿",
+    "name": "俯卧交替打腿",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null
+      "俯卧平板凳，髋部位于凳边，双腿伸直悬空，双手握住凳子前缘。",
+      "收紧臀肌和腘绳肌，将双腿抬至髋部高度。",
+      "抬起左腿，使其高于右腿。",
+      "降低左腿，同时抬起右腿。",
+      "像游泳打腿一样左右交替，直到两侧完成建议次数。保持动作可控及自然呼吸。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Foot-SMR": {
     "sourceName": "Foot-SMR",
-    "name": "足部自我肌筋膜放松",
+    "name": "足底筋膜放松",
     "instructions": [
-      null,
-      null
+      "坐姿脱鞋，将足底按摩滚轮或类似圆柱物放在足弓下方，准备放松足底筋膜。",
+      "向下施加适度压力，沿足弓滚动，紧张处停留10–30秒，再换脚。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Forward_Drag_with_Press": {
     "sourceName": "Forward Drag with Press",
@@ -3189,37 +3189,37 @@
     "sourceName": "Freehand Jump Squat",
     "name": "徒手跳跃深蹲",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
+      "双臂交叉置于胸前。",
+      "抬头、背部挺直，双脚与肩同宽。",
+      "吸气，保持挺胸及背部稳定，下蹲至大腿与地面平行或在可控范围内更低。",
+      "呼气，主要以前脚掌蹬地，利用腿部爆发力向上跳起。",
+      "落地时屈膝缓冲，再下蹲准备下一跳。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Frog_Hops": {
     "sourceName": "Frog Hops",
     "name": "青蛙跳",
     "instructions": [
-      null,
-      null
+      "双手置于头后，下蹲，保持躯干直立、目视前方。",
+      "向前跳跃，避免不必要地跳得过高。落地时用双腿缓冲，再次起跳，重复5–10次。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Frog_Sit-Ups": {
     "sourceName": "Frog Sit-Ups",
-    "name": "青蛙式仰卧起坐",
+    "name": "青蛙式卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
+      "仰卧地面或训练垫，双腿向前伸直。",
+      "屈膝，双脚脚底相对，大腿外侧向地面打开。",
+      "在舒适范围内将双脚向身体拉近，保持大腿外侧接近地面，使双腿形成菱形。",
+      "双臂交叉于胸前，双手搭在对侧肩部。",
+      "呼气，下背部贴地，卷起躯干，幅度约为完整仰卧起坐的四分之一，顶端保持一秒。",
+      "吸气，缓慢还原。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Front_Barbell_Squat": {
     "sourceName": "Front Barbell Squat",
@@ -3307,12 +3307,12 @@
   },
   "Front_Leg_Raises": {
     "sourceName": "Front Leg Raises",
-    "name": "前腿部平举",
+    "name": "站姿前后摆腿",
     "instructions": [
-      null,
-      null
+      "站在椅子或其他稳固支撑物旁，一手扶住。",
+      "保持腿部伸直，向前摆腿，再向下及向后摆动，幅度以柔韧性允许为限。重复5–10次后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Front_Plate_Raise": {
     "sourceName": "Front Plate Raise",
@@ -3403,14 +3403,14 @@
   },
   "Glute_Kickback": {
     "sourceName": "Glute Kickback",
-    "name": "臀部后踢",
+    "name": "四点跪姿屈膝后踢腿",
     "instructions": [
-      null,
-      null,
-      null,
-      null
+      "双手与肩同宽撑地，双膝跪地，髋膝屈曲，膝关节约呈90°，头部自然朝前。",
+      "呼气，保持右膝弯曲90°，收缩臀肌向后上方抬起右腿，直到大腿与背部大致平齐、小腿接近垂直地面。顶端停留一秒。",
+      "吸气，回到起始姿势，换左腿。",
+      "左右交替，直至完成建议次数。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Goblet_Squat": {
     "sourceName": "Goblet Squat",
@@ -3443,35 +3443,35 @@
   },
   "Gorilla_Chin_Crunch": {
     "sourceName": "Gorilla Chin/Crunch",
-    "name": "大猩猩式引体卷腹",
+    "name": "反手引体接收膝卷腹",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "采用略宽于肩的反握距悬垂于单杠。",
+      "屈膝90°，使小腿与地面平行、大腿垂直于地面。",
+      "呼气，同时做引体向上及收膝卷腹，直至鼻部接近单杠高度、双膝达到胸部高度，两项动作同时完成。",
+      "吸气，缓慢回到起始姿势。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Groin_and_Back_Stretch": {
     "sourceName": "Groin and Back Stretch",
     "name": "腹股沟及背部拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "坐在地面，双膝弯曲，双脚脚底相对。",
+      "双手交扣于头后。",
+      "向前卷曲躯干，使双肘靠近大腿内侧，短暂停顿后抬头并伸直背部还原，重复10–20次。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Groiners": {
     "sourceName": "Groiners",
-    "name": "弓步髋部动态伸展",
+    "name": "双脚跳进式髋部动态拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "进入俯卧撑起始姿势。",
+      "双脚同时向前跳，落在双手附近，保持抬头。",
+      "跳回起始姿势，立即重复，共10–20次。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Hack_Squat": {
     "sourceName": "Hack Squat",
@@ -3515,35 +3515,35 @@
   },
   "Hamstring-SMR": {
     "sourceName": "Hamstring-SMR",
-    "name": "腘绳肌自我肌筋膜放松",
+    "name": "泡沫轴腘绳肌放松",
     "instructions": [
-      null,
-      null,
-      null
+      "坐姿伸腿，将泡沫轴放于大腿后侧，双手撑在身体两侧或后方。",
+      "用双手撑起臀部，将体重适度转移到一侧腿的泡沫轴上，放松腘绳肌。",
+      "从髋部下方滚动到膝后上方，紧张点停留10–30秒，再换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Hamstring_Stretch": {
     "sourceName": "Hamstring Stretch",
-    "name": "腘绳肌拉伸",
+    "name": "仰卧腘绳肌拉伸",
     "instructions": [
-      null,
-      null,
-      null
+      "仰卧，一条腿向上伸直，髋关节约屈曲90°，另一条腿平放地面。",
+      "将带子、弹力带或绳子套在前脚掌处。",
+      "拉动带子，使小腿和大腿后侧产生适度拉伸感，保持10–30秒后换侧。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "complete"
   },
   "Handstand_Push-Ups": {
     "sourceName": "Handstand Push-Ups",
-    "name": "倒立俯卧撑",
+    "name": "靠墙倒立俯卧撑",
     "instructions": [
-      null,
-      null,
-      null,
-      null,
+      "背对墙壁，屈髋向前，双手与肩同宽撑地。",
+      "蹬腿进入靠墙倒立，双臂及双腿伸展，身体尽量保持直线。初学者需同伴保护，头部朝墙而非向下看。",
+      "吸气，缓慢屈肘下降，直到头部接近地面。必须控制下降速度，避免头颈部受伤。",
+      "呼气，缓慢推起身体，直至肘部接近伸直。",
       "按建议次数重复。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Hang_Clean": {
     "sourceName": "Hang Clean",
