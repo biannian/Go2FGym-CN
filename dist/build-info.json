@@ -8,10 +8,10 @@
   "promptEdits": 4,
   "exerciseCount": 876,
   "instructionCount": 3738,
-  "translatedInstructionCount": 713,
-  "instructionCoveragePercent": 19.1,
-  "fullyTranslatedExercises": 18,
-  "partiallyTranslatedExercises": 411,
-  "untranslatedInstructionExercises": 442,
-  "builtAt": "2026-11-30T10:24:54.166Z"
+  "translatedInstructionCount": 799,
+  "instructionCoveragePercent": 21.4,
+  "fullyTranslatedExercises": 42,
+  "partiallyTranslatedExercises": 393,
+  "untranslatedInstructionExercises": 436,
+  "builtAt": "2026-11-30T10:42:03.700Z"
 }
