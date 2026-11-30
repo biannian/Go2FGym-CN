@@ -3,10 +3,10 @@
   "exerciseCount": 876,
   "exerciseNamesTranslated": 876,
   "instructionCount": 3738,
-  "translatedInstructionCount": 532,
-  "instructionCoveragePercent": 14.2,
-  "fullyTranslatedExercises": 17,
-  "partiallyTranslatedExercises": 355,
-  "untranslatedInstructionExercises": 499,
-  "generatedAt": "2026-11-30T10:21:14.269Z"
+  "translatedInstructionCount": 713,
+  "instructionCoveragePercent": 19.1,
+  "fullyTranslatedExercises": 18,
+  "partiallyTranslatedExercises": 411,
+  "untranslatedInstructionExercises": 442,
+  "generatedAt": "2026-11-30T10:23:19.761Z"
 }

@@ -163,12 +163,12 @@
     "name": "交替三角肌平举",
     "instructions": [
       null,
-      null,
+      "肘部微屈，将重量沿身体前方抬至肩部高度，避免摆动或借力。",
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Alternating_Floor_Press": {
     "sourceName": "Alternating Floor Press",
@@ -195,11 +195,11 @@
     "sourceName": "Alternating Kettlebell Press",
     "name": "交替壶铃推举",
     "instructions": [
-      null,
+      "将两只壶铃翻至肩部位置。通过伸展双腿和髋部，将壶铃拉向肩部，同时翻转手腕。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Alternating_Kettlebell_Row": {
     "sourceName": "Alternating Kettlebell Row",
@@ -254,12 +254,12 @@
     "sourceName": "Anti-Gravity Press",
     "name": "反重力推举",
     "instructions": [
-      null,
+      "将杠铃放在上斜凳头端后方的地面上。",
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Arm_Circles": {
     "sourceName": "Arm Circles",
@@ -321,7 +321,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "杠铃经过膝盖后，主动向后拉杠，同时夹紧肩胛骨并将髋部向前顶。",
       "屈髋，将杠铃控制下放至地面。"
     ],
     "instructionStatus": "partial"
@@ -485,7 +485,7 @@
     "name": "杠铃弯举",
     "instructions": [
       null,
-      null,
+      "保持上臂固定，呼气并弯举重量，收缩肱二头肌。注意：只有前臂移动。",
       "继续弯举，直到肱二头肌充分收缩、杠铃到达肩部高度；保持一秒并主动挤压肱二头肌。",
       "吸气，缓慢将杠铃放回起始位置。",
       "按建议次数重复。"
@@ -602,7 +602,7 @@
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
       null,
       "呼气，以脚跟发力蹬地，回到起始位置。",
-      null
+      "按建议次数完成后，换左腿重复。"
     ],
     "instructionStatus": "partial"
   },
@@ -680,8 +680,8 @@
     "name": "杠铃侧屈",
     "instructions": [
       null,
-      null,
-      null,
+      "保持背部挺直、抬头，只从腰部向右侧屈，尽可能向右弯曲。侧屈时吸气，保持一秒，再呼气回到起始姿势。注意：身体其他部位保持稳定。",
+      "然后向左侧屈，重复动作。保持一秒，再回到起始姿势。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -718,7 +718,7 @@
       null,
       null,
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
-      null,
+      "离开深蹲架，双脚采用与肩同宽的中等站距，脚尖略微外展。始终抬头目视前方，避免低头导致失去平衡，同时保持背部挺直。这是起始姿势。（此处以中等站距为例，可根据训练目标选择宽站距或窄站距。）",
       null,
       null,
       "按建议次数重复。"
@@ -730,22 +730,22 @@
     "name": "杠铃踏台阶",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "将右脚放在垫高平台上，通过伸展右侧髋关节和膝关节踏上平台。主要用脚跟发力，将身体抬起，再将左脚也放到平台上。上台发力时呼气。",
+      "吸气，屈曲右侧髋关节和膝关节，先用左腿向下踏回地面。随后将右脚放回左脚旁，恢复站立姿势。",
+      "右腿完成建议次数后，换左腿重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Barbell_Walking_Lunge": {
     "sourceName": "Barbell Walking Lunge",
     "name": "杠铃行走弓步蹲",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "单腿向前迈步，屈膝下沉髋部，直到后侧膝盖几乎触地。保持躯干直立，前侧膝盖位于脚掌上方。",
+      "以前侧脚跟蹬地，同时伸展双膝，站起回到起始姿势。",
+      "后侧脚向前迈步，在另一侧重复弓步蹲。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Battling_Ropes": {
     "sourceName": "Battling Ropes",
@@ -783,7 +783,7 @@
     "name": "凳上臂屈伸",
     "instructions": [
       null,
-      null,
+      "吸气并屈肘缓慢下降身体，直到上臂与前臂夹角略小于90°。整个动作中肘部尽量靠近身体，前臂始终朝下。",
       null,
       "按建议次数重复。"
     ],
@@ -795,11 +795,11 @@
     "instructions": [
       null,
       null,
-      null,
+      "从当前位置快速发力，通过伸展髋、膝、踝关节尽可能向上跳起，同时向前上方摆臂。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bench_Press_-_Powerlifting": {
     "sourceName": "Bench Press - Powerlifting",
@@ -808,9 +808,9 @@
       null,
       null,
       null,
-      null
+      "杠铃触及躯干后短暂停顿，然后尽可能有力地向上推起。直到手臂伸直前，肘部保持靠近身体。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bench_Press_-_With_Bands": {
     "sourceName": "Bench Press - With Bands",
@@ -819,7 +819,7 @@
       null,
       null,
       null,
-      null,
+      "双手调整至与肩同宽后，向前旋转手腕，使掌心朝外，作为起始姿势。",
       null,
       null,
       "按照训练计划规定的次数重复该动作。"
@@ -832,10 +832,10 @@
     "instructions": [
       null,
       null,
-      null,
-      null
+      "从架上取下杠铃时不要让肩部前伸。用力握紧杠铃，想象将杠铃向两侧拉开。将杠铃下放至下胸部或上腹部，始终保持杠铃、手腕和肘部处于同一直线。",
+      "杠铃触及躯干后短暂停顿，然后尽可能有力地向上推起。直到手臂伸直前，肘部保持靠近身体。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bench_Sprint": {
     "sourceName": "Bench Sprint",
@@ -856,20 +856,20 @@
       null,
       null,
       null,
-      null
+      "在起始位置停留一秒，然后按规定次数重复动作。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bent-Arm_Dumbbell_Pullover": {
     "sourceName": "Bent-Arm Dumbbell Pullover",
     "name": "屈臂哑铃上拉",
     "instructions": [
       "将一只哑铃竖直放在平板凳上。",
+      "确保哑铃稳固放在凳子上方，身体横向垂直于凳面躺下，只有肩部支撑在凳面上，形成十字姿势。髋部低于凳面，双膝弯曲，双脚稳固踩地，头部悬于凳子外。",
       null,
       null,
-      null,
-      null,
-      null
+      "沿下放时的弧线将哑铃抬回起始位置，完成时呼气。",
+      "在起始位置停留一秒，然后按规定次数重复动作。"
     ],
     "instructionStatus": "partial"
   },
@@ -903,10 +903,10 @@
       null,
       null,
       null,
-      null,
+      "顶端收缩一秒后，缓慢将哑铃下放至起始位置。",
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bent_Over_Low-Pulley_Side_Lateral": {
     "sourceName": "Bent Over Low-Pulley Side Lateral",
@@ -924,24 +924,24 @@
     "sourceName": "Bent Over One-Arm Long Bar Row",
     "name": "俯身单臂长杠划船",
     "instructions": [
+      "在奥林匹克杠铃的一端加装重量，并将另一端固定在墙角，或用重物压住，防止杠铃向后滑动。",
+      "向前屈髋，使躯干尽量接近与地面平行，膝盖微屈。",
       null,
       null,
-      null,
-      null,
-      null,
-      null
+      "缓慢将杠铃下放至起始位置，充分拉伸背阔肌。注意：不要让杠铃片触地。为了获得更大的活动幅度，建议使用较小直径的杠铃片。",
+      "按建议次数完成后，换另一侧手臂。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bent_Over_Two-Arm_Long_Bar_Row": {
     "sourceName": "Bent Over Two-Arm Long Bar Row",
     "name": "俯身双臂长杠划船",
     "instructions": [
+      "在奥林匹克杠铃的一端加装重量，并将另一端固定在墙角，或用重物压住，防止杠铃向后滑动。",
+      "向前屈髋，使躯干尽量接近与地面平行，膝盖微屈。",
       null,
       null,
-      null,
-      null,
-      null,
+      "缓慢将杠铃下放至起始位置，充分拉伸背阔肌。注意：不要让杠铃片触地。为了获得更大的活动幅度，建议使用较小直径的杠铃片。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -991,9 +991,9 @@
     "name": "固定式健身车",
     "instructions": [
       "首先坐上健身车，并根据身高调整座椅。",
-      null
+      "从菜单中选择所需模式，必要时先踩踏启动。可使用手动模式或选择预设程序。通常可输入年龄和体重来估算运动消耗；训练过程中可调整阻力，也可握住把手监测心率，帮助控制训练强度。"
     ],
-    "instructionStatus": "partial"
+    "instructionStatus": "complete"
   },
   "Board_Press": {
     "sourceName": "Board Press",
@@ -1066,11 +1066,11 @@
     "name": "徒手行走弓步蹲",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "单腿向前迈步，屈膝下沉髋部，直到后侧膝盖几乎触地。保持躯干直立，前侧膝盖位于脚掌上方。",
+      "以前侧脚跟蹬地，同时伸展双膝，站起回到起始姿势。",
+      "后侧脚向前迈步，在另一侧重复弓步蹲。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Bosu_Ball_Cable_Crunch_With_Side_Bends": {
     "sourceName": "Bosu Ball Cable Crunch With Side Bends",
@@ -1135,34 +1135,34 @@
     "name": "箱深蹲",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "先站到杠铃下方，将杠铃横放在肩后上方。夹紧肩胛骨并将肘部向前转，收紧上背部。将杠铃从架上取下，保持核心收紧、腰背自然伸展，后退至站位。站距加宽可更多刺激背部、臀肌、内收肌和腘绳肌；站距收窄则更偏向股四头肌。全程目视前方。",
+      "收紧背部、肩部和核心，屈膝并向后推髋开始下蹲。臀部向后坐，直到坐到箱凳上。理想情况下，小腿与地面垂直。坐到箱凳后短暂停顿，放松髋屈肌。切勿借助箱凳反弹起身。",
+      "重心放在脚跟，膝盖向外推，带动身体从箱凳上向上起身。保持全身紧绷，完成向上伸展。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Box_Squat_with_Bands": {
     "sourceName": "Box Squat with Bands",
     "name": "箱深蹲使用弹力带",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "先站到杠铃下方，将杠铃横放在肩后上方。夹紧肩胛骨并将肘部向前转，收紧上背部。将杠铃从架上取下，保持核心收紧、腰背自然伸展，后退至站位。站距加宽可更多刺激背部、臀肌、内收肌和腘绳肌；站距收窄则更偏向股四头肌。全程目视前方。",
+      "收紧背部、肩部和核心，屈膝并向后推髋开始下蹲。臀部向后坐，直到坐到箱凳上。理想情况下，小腿与地面垂直。坐到箱凳后短暂停顿，放松髋屈肌。切勿借助箱凳反弹起身。",
+      "重心放在脚跟，膝盖向外推，带动身体从箱凳上向上起身。保持全身紧绷，动作结束后注意将杠铃安全放回架上。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Box_Squat_with_Chains": {
     "sourceName": "Box Squat with Chains",
     "name": "箱深蹲使用链条",
     "instructions": [
       null,
-      null,
-      null,
-      null,
-      null
+      "安装链条时，先将引导链环绕在杠铃套筒上，再用弹簧扣连接主链。调整引导链长度，确保动作顶端仍有几节链条留在地面。",
+      "先站到杠铃下方，将杠铃横放在肩后上方。夹紧肩胛骨并将肘部向前转，收紧上背部。将杠铃从架上取下，保持核心收紧、腰背自然伸展，后退至站位。站距加宽可更多刺激背部、臀肌、内收肌和腘绳肌；站距收窄则更偏向股四头肌。全程目视前方。",
+      "收紧背部、肩部和核心，屈膝并向后推髋开始下蹲。臀部向后坐，直到坐到箱凳上。理想情况下，小腿与地面垂直。坐到箱凳后短暂停顿，放松髋屈肌。切勿借助箱凳反弹起身。",
+      "重心放在脚跟，膝盖向外推，带动身体从箱凳上向上起身。保持全身紧绷，完成向上伸展。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Brachialis-SMR": {
     "sourceName": "Brachialis-SMR",
@@ -1182,7 +1182,7 @@
       null,
       "呼气，将杠铃抬回起始位置。",
       null,
-      null
+      "按建议次数左右交替完成。"
     ],
     "instructionStatus": "partial"
   },
@@ -1204,9 +1204,9 @@
     "instructions": [
       null,
       null,
-      null
+      "吸气，缓慢回到起始姿势。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Butterfly": {
     "sourceName": "Butterfly",
@@ -1224,12 +1224,12 @@
     "sourceName": "Cable Chest Press",
     "name": "绳索胸推",
     "instructions": [
-      null,
+      "调整至合适重量后坐好并握住把手。上臂与躯干约呈45°，抬头挺胸，肘部弯曲约90°。这是起始姿势。",
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Cable_Crossover": {
     "sourceName": "Cable Crossover",
@@ -1829,12 +1829,12 @@
     "instructions": [
       null,
       null,
+      "第一拉阶段从脚跟蹬地开始，伸展膝关节。保持背部角度不变、双臂伸直，控制杠铃沿腿部上拉至膝盖上方。",
+      "接下来进入第二拉，这是高翻加速的主要阶段。当杠铃接近大腿中部时，开始伸展髋部。像纵跳一样快速伸展髋、膝、踝关节，借助速度带动杠铃上升。不要刻意用手臂拉动杠铃；第二拉结束时，身体应充分伸展、略微后倾，双臂仍保持伸直。",
       null,
-      null,
-      null,
-      null
+      "立即通过脚跟蹬地起身，保持躯干直立、肘部抬高，直到完全站立。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Clean_Deadlift": {
     "sourceName": "Clean Deadlift",
@@ -1870,15 +1870,15 @@
     "name": "翻挺",
     "instructions": [
       null,
+      "第一拉阶段从脚跟蹬地开始，伸展膝关节。保持背部角度不变、双臂伸直，控制杠铃沿腿部上拉至膝盖上方。",
+      "接下来进入第二拉，这是高翻加速的主要阶段。当杠铃接近大腿中部时，开始伸展髋部。像纵跳一样快速伸展髋、膝、踝关节，借助速度带动杠铃上升。不要刻意用手臂拉动杠铃；第二拉结束时，身体应充分伸展、略微后倾，双臂仍保持伸直。",
       null,
-      null,
-      null,
-      null,
+      "立即通过脚跟蹬地起身，保持躯干直立、肘部抬高，直到完全站立。",
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Clean_and_Press": {
     "sourceName": "Clean and Press",
@@ -1924,7 +1924,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "顶峰停留一秒后，呼气并用肱三头肌发力，将杠铃推回起始位置。手臂伸直后保持一秒，再缓慢下放。注意：下放时间至少应是推起时间的两倍。",
       "按规定次数重复该动作。",
       "完成后，将杠铃安全放回支架。"
     ],
@@ -1971,7 +1971,7 @@
     "name": "窄握曲杆弯举",
     "instructions": [
       null,
-      null,
+      "保持上臂固定，呼气并弯举重量，收缩肱二头肌。注意：只有前臂移动。",
       "继续弯举，直到肱二头肌充分收缩、杠铃到达肩部高度；保持一秒并主动挤压肱二头肌。",
       "吸气，缓慢将杠铃放回起始位置。",
       "按建议次数重复。"
@@ -1982,14 +1982,14 @@
     "sourceName": "Close-Grip Front Lat Pulldown",
     "name": "窄握距前背阔肌下拉",
     "instructions": [
-      null,
+      "坐到高位下拉器械上，双手握住顶部滑轮连接的宽杆。调整膝垫高度，使其贴合大腿，防止下拉时身体被配重带起。",
       null,
       null,
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Close-Grip_Push-Up_off_of_a_Dumbbell": {
     "sourceName": "Close-Grip Push-Up off of a Dumbbell",
@@ -2201,7 +2201,7 @@
     "sourceName": "Decline Barbell Bench Press",
     "name": "下斜杠铃卧推",
     "instructions": [
-      null,
+      "将双腿固定在下斜凳末端，然后缓慢仰卧在凳面上。",
       null,
       null,
       null,
@@ -2214,7 +2214,7 @@
     "sourceName": "Decline Close-Grip Bench To Skull Crusher",
     "name": "下斜窄握卧推接臂屈伸",
     "instructions": [
-      null,
+      "将双腿固定在下斜凳末端，然后缓慢仰卧在凳面上。",
       null,
       null,
       null,
@@ -2222,7 +2222,7 @@
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Decline_Crunch": {
     "sourceName": "Decline Crunch",
@@ -2241,9 +2241,9 @@
     "sourceName": "Decline Dumbbell Bench Press",
     "name": "下斜哑铃卧推",
     "instructions": [
+      "将双腿固定在下斜凳末端，仰卧并双手各持一只哑铃，先放在大腿上，掌心相对。",
       null,
-      null,
-      null,
+      "双手调整至与肩同宽后，向前旋转手腕，使掌心朝外，作为起始姿势。",
       null,
       null,
       "按照训练计划规定的次数重复该动作。"
@@ -2254,19 +2254,19 @@
     "sourceName": "Decline Dumbbell Flyes",
     "name": "下斜哑铃飞鸟",
     "instructions": [
+      "将双腿固定在下斜凳末端，仰卧并双手各持一只哑铃，先放在大腿上，掌心相对。",
       null,
       null,
       null,
-      null,
-      null
+      "顶峰收缩停留一秒，然后按规定次数重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Decline_Dumbbell_Triceps_Extension": {
     "sourceName": "Decline Dumbbell Triceps Extension",
     "name": "下斜哑铃肱三头肌伸展",
     "instructions": [
-      null,
+      "将双腿固定在下斜凳末端，仰卧并双手各持一只哑铃，先放在大腿上，掌心相对。",
       null,
       null,
       null,
@@ -2278,26 +2278,26 @@
     "sourceName": "Decline EZ Bar Triceps Extension",
     "name": "下斜曲杆肱三头肌伸展",
     "instructions": [
-      null,
+      "将双腿固定在下斜凳末端，然后缓慢仰卧在凳面上。",
       null,
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Decline_Oblique_Crunch": {
     "sourceName": "Decline Oblique Crunch",
     "name": "下斜腹斜肌卷腹",
     "instructions": [
-      null,
+      "将双腿固定在下斜凳末端，然后缓慢仰卧在凳面上。",
       null,
       null,
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Decline_Push-Up": {
     "sourceName": "Decline Push-Up",
@@ -2395,7 +2395,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "呼气并伸展踝关节，尽可能抬高脚跟，同时收缩小腿肌肉。全程保持膝关节固定，不要屈膝。顶峰收缩保持一秒，再缓慢下放。",
       "吸气，缓慢降低脚跟并屈踝，直到小腿有拉伸感，再回到起始位置。",
       "按建议次数重复。"
     ],
@@ -2573,9 +2573,9 @@
       null,
       null,
       null,
-      null
+      "顶峰收缩停留一秒，然后按规定次数重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Dumbbell_Incline_Row": {
     "sourceName": "Dumbbell Incline Row",
@@ -2607,7 +2607,7 @@
       null,
       null,
       "呼气，以脚跟发力蹬地，回到起始位置。",
-      null
+      "按建议次数完成后，换左腿重复。"
     ],
     "instructionStatus": "partial"
   },
@@ -2683,9 +2683,9 @@
       null,
       null,
       null,
-      null
+      "按建议次数完成后，换另一侧手臂。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Dumbbell_One-Arm_Upright_Row": {
     "sourceName": "Dumbbell One-Arm Upright Row",
@@ -2695,9 +2695,9 @@
       null,
       null,
       null,
-      null
+      "按建议次数完成后，换另一侧手臂。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Dumbbell_Prone_Incline_Curl": {
     "sourceName": "Dumbbell Prone Incline Curl",
@@ -2797,11 +2797,11 @@
     "name": "哑铃侧屈",
     "instructions": [
       null,
-      null,
-      null,
+      "保持背部挺直、抬头，只从腰部向右侧屈，尽可能向右弯曲。侧屈时吸气，保持一秒，再呼气回到起始姿势。注意：身体其他部位保持稳定。",
+      "然后向左侧屈，重复动作。保持一秒，再回到起始姿势。",
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Dumbbell_Squat": {
     "sourceName": "Dumbbell Squat",
@@ -2832,11 +2832,11 @@
     "name": "哑铃踏台阶",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "将右脚放在垫高平台上，通过伸展右侧髋关节和膝关节踏上平台。主要用脚跟发力，将身体抬起，再将左脚也放到平台上。上台发力时呼气。",
+      "吸气，屈曲右侧髋关节和膝关节，先用左腿向下踏回地面。随后将右脚放回左脚旁，恢复站立姿势。",
+      "右腿完成建议次数后，换左腿重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Dumbbell_Tricep_Extension_-Pronated_Grip": {
     "sourceName": "Dumbbell Tricep Extension -Pronated Grip",
@@ -3228,7 +3228,7 @@
       null,
       null,
       null,
-      null,
+      "缓慢屈膝下放杠铃，保持躯干挺直、抬头目视前方，直到大腿与小腿夹角略小于90°（即大腿低于与地面平行的位置）。下放时吸气。注意：动作过程中留意膝盖与脚尖的相对位置，避免膝盖过度前移，确保动作稳定、无明显膝部不适。",
       null,
       "按建议次数重复。"
     ],
@@ -3253,10 +3253,10 @@
     "instructions": [
       null,
       null,
-      null,
+      "从当前位置快速发力，通过伸展髋、膝、踝关节尽可能向上跳起，同时向前上方摆臂。",
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Front_Cable_Raise": {
     "sourceName": "Front Cable Raise",
@@ -3352,11 +3352,11 @@
     "sourceName": "Front Squats With Two Kettlebells",
     "name": "双壶铃前蹲",
     "instructions": [
-      null,
+      "将两只壶铃翻至肩部位置。通过伸展双腿和髋部，将壶铃拉向肩部，同时翻转手腕。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Front_Two-Dumbbell_Raise": {
     "sourceName": "Front Two-Dumbbell Raise",
@@ -3492,7 +3492,7 @@
     "name": "锤式弯举",
     "instructions": [
       null,
-      null,
+      "掌心朝向身体，这是起始姿势。",
       null,
       null,
       "按建议次数重复。"
@@ -3551,9 +3551,9 @@
     "instructions": [
       null,
       null,
-      null
+      "立即通过脚跟蹬地起身，保持躯干直立、肘部抬高，直到完全站立。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Hang_Clean_-_Below_the_Knees": {
     "sourceName": "Hang Clean - Below the Knees",
@@ -3562,9 +3562,9 @@
       null,
       null,
       null,
-      null
+      "立即通过脚跟蹬地起身，保持躯干直立、肘部抬高，直到完全站立。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Hang_Snatch": {
     "sourceName": "Hang Snatch",
@@ -3814,11 +3814,11 @@
     "sourceName": "Incline Cable Chest Press",
     "name": "上斜绳索胸推",
     "instructions": [
-      null,
+      "调整至合适重量后坐好并握住把手。上臂与躯干约呈45°，抬头挺胸，肘部弯曲约90°。这是起始姿势。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Incline_Cable_Flye": {
     "sourceName": "Incline Cable Flye",
@@ -3934,11 +3934,11 @@
     "sourceName": "Incline Push-Up Close-Grip",
     "name": "上斜俯卧撑窄握距",
     "instructions": [
-      null,
+      "面向史密斯机横杆或高度合适、稳固的垫高平台站立。",
       null,
       "双脚站在杠铃后方，手臂和躯干伸直，作为起始姿势。",
-      null,
-      null
+      "保持身体呈一直线，屈肘将胸部向横杆靠近。",
+      "伸展肘关节，将身体推回起始位置。"
     ],
     "instructionStatus": "partial"
   },
@@ -3957,11 +3957,11 @@
     "sourceName": "Incline Push-Up Medium",
     "name": "中距上斜俯卧撑",
     "instructions": [
-      null,
+      "面向史密斯机横杆或高度合适、稳固的垫高平台站立。",
       null,
       "双脚站在杠铃后方，手臂和躯干伸直，作为起始姿势。",
-      null,
-      null
+      "保持身体呈一直线，屈肘将胸部向横杆靠近。",
+      "伸展肘关节，将身体推回起始位置。"
     ],
     "instructionStatus": "partial"
   },
@@ -3969,11 +3969,11 @@
     "sourceName": "Incline Push-Up Reverse Grip",
     "name": "上斜俯卧撑反向握距",
     "instructions": [
-      null,
+      "面向史密斯机横杆或高度合适、稳固的垫高平台站立。",
       null,
       "双脚站在杠铃后方，手臂和躯干伸直，作为起始姿势。",
-      null,
-      null
+      "保持身体呈一直线，屈肘将胸部向横杆靠近。",
+      "伸展肘关节，将身体推回起始位置。"
     ],
     "instructionStatus": "partial"
   },
@@ -3981,13 +3981,13 @@
     "sourceName": "Incline Push-Up Wide",
     "name": "宽距上斜俯卧撑",
     "instructions": [
+      "面向史密斯机横杆或高度合适、稳固的垫高平台站立。",
       null,
       null,
-      null,
-      null,
-      null
+      "保持身体呈一直线，屈肘将胸部向横杆靠近。",
+      "伸展肘关节，将身体推回起始位置。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Intermediate_Groin_Stretch": {
     "sourceName": "Intermediate Groin Stretch",
@@ -4176,10 +4176,10 @@
     "sourceName": "Jogging, Treadmill",
     "name": "慢跑跑步机",
     "instructions": [
-      null,
+      "踏上跑步机，从菜单中选择所需模式。多数跑步机提供手动模式，也可以选择预设程序。通常可输入年龄和体重，以估算训练消耗的热量；还可调整坡度来改变训练强度。",
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Keg_Load": {
     "sourceName": "Keg Load",
@@ -4417,7 +4417,7 @@
       null,
       null,
       null,
-      null,
+      "吸气，缓慢回到起始姿势。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -5350,10 +5350,10 @@
     "sourceName": "Narrow Stance Squats",
     "name": "窄距站距深蹲",
     "instructions": [
-      null,
+      "为确保安全，建议在深蹲架内完成该动作。首先将杠铃架调至适合自己的高度并装好重量。站到杠铃下方，让杠铃落在颈部下方、肩后上部（斜方肌）位置。",
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
       null,
-      null,
+      "缓慢屈膝下放杠铃，保持躯干挺直、抬头目视前方，直到大腿与小腿夹角略小于90°（即大腿低于与地面平行的位置）。下放时吸气。注意：动作过程中留意膝盖与脚尖的相对位置，避免膝盖过度前移，确保动作稳定、无明显膝部不适。",
       null,
       "按建议次数重复。"
     ],
@@ -5469,7 +5469,7 @@
       null,
       null,
       null,
-      null,
+      "顶峰收缩停留一秒，然后按规定次数重复。",
       "换另一侧手臂，重复动作。"
     ],
     "instructionStatus": "partial"
@@ -5539,7 +5539,7 @@
     "sourceName": "One-Arm Kettlebell Jerk",
     "name": "单臂壶铃挺举",
     "instructions": [
-      null,
+      "握住壶铃把手。通过伸展双腿和髋部，将壶铃拉向肩部并翻至肩前。翻转手腕，使掌心朝前。这是起始姿势。",
       "屈膝下沉身体，保持躯干直立。",
       null,
       null
@@ -5570,7 +5570,7 @@
     "sourceName": "One-Arm Kettlebell Push Press",
     "name": "单臂壶铃借力推举",
     "instructions": [
-      null,
+      "握住壶铃把手。通过伸展双腿和髋部，将壶铃拉向肩部并翻至肩前。翻转手腕，使掌心朝前。这是起始姿势。",
       "屈膝下沉身体，保持躯干直立。",
       null
     ],
@@ -5598,7 +5598,7 @@
     "sourceName": "One-Arm Kettlebell Split Jerk",
     "name": "单臂壶铃分腿挺举",
     "instructions": [
-      null,
+      "握住壶铃把手。通过伸展双腿和髋部，将壶铃拉向肩部并翻至肩前。翻转手腕，使掌心朝前。这是起始姿势。",
       "屈膝下沉身体，保持躯干直立。",
       null,
       null,
@@ -5722,8 +5722,8 @@
       null,
       null,
       null,
-      null,
-      null,
+      "向下后拉肩部和上臂，将躯干拉起，直到横杆接近上胸部。发力时呼气。到达收缩位置时主动挤压背部肌肉。躯干保持稳定，主要由手臂完成拉动；前臂只负责握住横杆。",
+      "顶峰收缩保持一秒后，吸气并缓慢放低躯干，回到起始姿势；此时双臂伸直、背阔肌充分拉伸。",
       "按规定次数重复该动作。",
       "换另一侧手臂，重复动作。"
     ],
@@ -5750,7 +5750,7 @@
       null,
       null,
       null,
-      null,
+      "肱二头肌在顶峰收缩时用力挤压一秒，然后按建议次数重复。",
       "换另一侧手臂，重复动作。"
     ],
     "instructionStatus": "partial"
@@ -6255,11 +6255,11 @@
     "instructions": [
       null,
       null,
-      null,
+      "进入第二拉阶段，快速伸展髋、膝和踝关节，将杠铃尽可能迅速地带起。杠铃应贴近身体。伸展至最高点时耸肩，并让肘部向两侧屈曲。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Power_Snatch_from_Blocks": {
     "sourceName": "Power Snatch from Blocks",
@@ -6267,11 +6267,11 @@
     "instructions": [
       null,
       null,
-      null,
+      "进入第二拉阶段，快速伸展髋、膝和踝关节，将杠铃尽可能迅速地带起。杠铃应贴近身体。伸展至最高点时耸肩，并让肘部向两侧屈曲。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Power_Stairs": {
     "sourceName": "Power Stairs",
@@ -6303,9 +6303,9 @@
       null,
       null,
       null,
-      null
+      "肱二头肌在顶峰收缩时用力挤压一秒，然后按建议次数重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Press_Sit-Up": {
     "sourceName": "Press Sit-Up",
@@ -6352,9 +6352,9 @@
     "name": "引体向上",
     "instructions": [
       null,
-      null,
-      null,
-      null,
+      "双臂向前伸直，按选定握距握住杠铃。躯干向后倾约30°，腰背自然伸展、挺胸。这是起始姿势。",
+      "向下后拉肩部和上臂，将躯干拉起，直到横杆接近上胸部。发力时呼气。到达收缩位置时主动挤压背部肌肉。躯干保持稳定，主要由手臂完成拉动；前臂只负责握住横杆。",
+      "顶峰收缩保持一秒后，吸气并缓慢放低躯干，回到起始姿势；此时双臂伸直、背阔肌充分拉伸。",
       "按规定次数重复该动作。"
     ],
     "instructionStatus": "partial"
@@ -6537,7 +6537,7 @@
     "name": "卧式健身车",
     "instructions": [
       "首先坐上健身车，并根据身高调整座椅。",
-      null,
+      "从菜单中选择所需模式，必要时先踩踏启动。可使用手动模式或选择预设程序。通常可输入年龄和体重来估算运动消耗；训练过程中可调整阻力，也可握住把手监测心率，帮助控制训练强度。",
       null
     ],
     "instructionStatus": "partial"
@@ -6560,21 +6560,21 @@
     "instructions": [
       null,
       null,
-      null,
-      null
+      "从架上取下杠铃时不要让肩部前伸。用力握紧杠铃，想象将杠铃向两侧拉开。将杠铃下放至下胸部或上腹部，始终保持杠铃、手腕和肘部处于同一直线。",
+      "杠铃触及躯干后短暂停顿，然后尽可能有力地向上推起。直到手臂伸直前，肘部保持靠近身体。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Reverse_Band_Box_Squat": {
     "sourceName": "Reverse Band Box Squat",
     "name": "反向弹力带箱式深蹲",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "先站到杠铃下方，将杠铃横放在肩后上方。夹紧肩胛骨并将肘部向前转，收紧上背部。将杠铃从架上取下，保持核心收紧、腰背自然伸展，后退至站位。站距加宽可更多刺激背部、臀肌、内收肌和腘绳肌；站距收窄则更偏向股四头肌。全程目视前方。",
+      "收紧背部、肩部和核心，屈膝并向后推髋开始下蹲。臀部向后坐，直到坐到箱凳上。理想情况下，小腿与地面垂直。坐到箱凳后短暂停顿，放松髋屈肌。切勿借助箱凳反弹起身。",
+      "重心放在脚跟，膝盖向外推，带动身体从箱凳上向上起身。保持全身紧绷，动作结束后注意将杠铃安全放回架上。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Reverse_Band_Deadlift": {
     "sourceName": "Reverse Band Deadlift",
@@ -6583,7 +6583,7 @@
       null,
       null,
       null,
-      null,
+      "杠铃经过膝盖后，主动向后拉杠，同时夹紧肩胛骨并将髋部向前顶。",
       "屈髋，将杠铃控制下放至地面。"
     ],
     "instructionStatus": "partial"
@@ -6595,9 +6595,9 @@
       null,
       null,
       null,
-      null
+      "重心放在脚跟，膝盖向脚尖方向外推，带动身体向上起身，头部自然引领动作。保持全身紧绷，直到回到起始姿势。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Reverse_Band_Sumo_Deadlift": {
     "sourceName": "Reverse Band Sumo Deadlift",
@@ -6605,18 +6605,18 @@
     "instructions": [
       null,
       null,
-      null,
-      null,
-      null
+      "深吸一口气，向下沉髋并目视前方，保持挺胸。双脚向两侧蹬地，重心放在脚跟附近，同时伸展髋关节和膝关节。",
+      "杠铃经过膝盖后，身体略向后靠并将髋部向前顶，同时夹紧肩胛骨。",
+      "屈髋并控制重量，缓慢将其放回地面。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Reverse_Barbell_Curl": {
     "sourceName": "Reverse Barbell Curl",
     "name": "反向杠铃弯举",
     "instructions": [
       null,
-      null,
+      "保持上臂固定，呼气弯举重量并收缩肱二头肌，只有前臂移动。继续弯举，直到肱二头肌充分收缩、杠铃到达肩部高度；顶峰停留一秒并挤压肌肉。",
       "吸气，缓慢将杠铃放回起始位置。",
       "按建议次数重复。"
     ],
@@ -6639,7 +6639,7 @@
     "name": "反向绳索弯举",
     "instructions": [
       null,
-      null,
+      "保持上臂固定，呼气弯举重量并收缩肱二头肌，只有前臂移动。继续弯举，直到肱二头肌充分收缩、杠铃到达肩部高度；顶峰停留一秒并挤压肌肉。",
       "吸气，缓慢将杠铃放回起始位置。",
       "按建议次数重复。"
     ],
@@ -6749,7 +6749,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "顶峰停留一秒后，呼气并用肱三头肌发力，将杠铃推回起始位置。手臂伸直后保持一秒，再缓慢下放。注意：下放时间至少应是推起时间的两倍。",
       "按规定次数重复该动作。",
       "完成后，将杠铃安全放回支架。"
     ],
@@ -6824,9 +6824,9 @@
     "name": "洛基式引体/下拉",
     "instructions": [
       "采用宽握距正握引体向上杆。",
-      null,
-      null,
-      null,
+      "双臂向前伸直，按选定握距握住杠铃。躯干向后倾约30°，腰背自然伸展、挺胸。这是起始姿势。",
+      "向下后拉肩部和上臂，将躯干拉起，直到横杆接近上胸部。发力时呼气。到达收缩位置时主动挤压背部肌肉。躯干保持稳定，主要由手臂完成拉动；前臂只负责握住横杆。",
+      "顶峰收缩保持一秒后，吸气并缓慢放低躯干，回到起始姿势；此时双臂伸直、背阔肌充分拉伸。",
       null,
       null
     ],
@@ -6932,10 +6932,10 @@
     "sourceName": "Running, Treadmill",
     "name": "跑步跑步机",
     "instructions": [
-      null,
+      "踏上跑步机，从菜单中选择所需模式。多数跑步机提供手动模式，也可以选择预设程序。通常可输入年龄和体重，以估算训练消耗的热量；还可调整坡度来改变训练强度。",
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Russian_Twist": {
     "sourceName": "Russian Twist",
@@ -7051,7 +7051,7 @@
       null,
       null,
       null,
-      null,
+      "顶端收缩一秒后，缓慢将哑铃下放至起始位置。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -7401,7 +7401,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "用肱三头肌发力将哑铃抬回起始位置，完成时呼气。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -7527,13 +7527,13 @@
     "name": "侧平举接前平举",
     "instructions": [
       null,
-      null,
+      "肘部微屈，将重量沿身体前方抬至肩部高度，避免摆动或借力。",
       null,
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Side_Leg_Raises": {
     "sourceName": "Side Leg Raises",
@@ -7917,7 +7917,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "顶峰停留一秒后，呼气并用肱三头肌发力，将杠铃推回起始位置。手臂伸直后保持一秒，再缓慢下放。注意：下放时间至少应是推起时间的两倍。",
       "按规定次数重复该动作。",
       null
     ],
@@ -8037,8 +8037,8 @@
       null,
       null,
       null,
-      null,
-      null,
+      "缓慢屈膝下放杠铃，保持躯干挺直、抬头目视前方，直到大腿与小腿夹角略小于90°（即大腿低于与地面平行的位置）。下放时吸气。注意：动作过程中留意膝盖与脚尖的相对位置，避免膝盖过度前移，确保动作稳定、无明显膝部不适。",
+      "呼气，以脚跟蹬地，同时伸直双腿，将杠铃抬起并回到起始姿势。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -8121,11 +8121,11 @@
     "name": "抓举拉",
     "instructions": [
       null,
-      null,
+      "第一拉阶段从脚跟蹬地开始，伸展膝关节。保持背部角度不变、双臂伸直，控制杠铃沿腿部上拉至膝盖上方。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Snatch_Shrug": {
     "sourceName": "Snatch Shrug",
@@ -8142,11 +8142,11 @@
     "instructions": [
       null,
       null,
-      null,
+      "进入第二拉阶段，快速伸展髋、膝和踝关节，将杠铃尽可能迅速地带起。杠铃应贴近身体。伸展至最高点时耸肩，并让肘部向两侧屈曲。",
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Speed_Band_Overhead_Triceps": {
     "sourceName": "Speed Band Overhead Triceps",
@@ -8175,7 +8175,7 @@
     "sourceName": "Speed Squats",
     "name": "速度深蹲",
     "instructions": [
-      null,
+      "为确保安全，建议在深蹲架内完成该动作。首先将杠铃架调至适合自己的高度并装好重量。站到杠铃下方，让杠铃落在颈部下方、肩后上部（斜方肌）位置。",
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
       null,
       null,
@@ -8235,13 +8235,13 @@
     "name": "分腿翻举",
     "instructions": [
       null,
-      null,
-      null,
+      "第一拉阶段从脚跟蹬地开始，伸展膝关节。保持背部角度不变、双臂伸直，控制杠铃沿腿部上拉至膝盖上方。",
+      "接下来进入第二拉，这是高翻加速的主要阶段。当杠铃接近大腿中部时，开始伸展髋部。像纵跳一样快速伸展髋、膝、踝关节，借助速度带动杠铃上升。不要刻意用手臂拉动杠铃；第二拉结束时，身体应充分伸展、略微后倾，双臂仍保持伸直。",
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Split_Jerk": {
     "sourceName": "Split Jerk",
@@ -8272,12 +8272,12 @@
     "instructions": [
       null,
       null,
-      null,
+      "进入第二拉阶段，快速伸展髋、膝和踝关节，将杠铃尽可能迅速地带起。杠铃应贴近身体。伸展至最高点时耸肩，并让肘部向两侧屈曲。",
       null,
       null,
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Split_Squat_with_Dumbbells": {
     "sourceName": "Split Squat with Dumbbells",
@@ -8316,20 +8316,20 @@
       null,
       null,
       null,
-      null
+      "重心放在脚跟，膝盖向脚尖方向外推，带动身体向上起身，头部自然引领动作。保持全身紧绷，直到回到起始姿势。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Squat_with_Chains": {
     "sourceName": "Squat with Chains",
     "name": "深蹲使用链条",
     "instructions": [
+      "安装链条时，先将引导链环绕在杠铃套筒上，再用弹簧扣连接主链。调整引导链长度，确保动作顶端仍有几节链条留在地面。",
       null,
       null,
-      null,
-      null
+      "重心放在脚跟，膝盖向脚尖方向外推，带动身体向上起身，头部自然引领动作。保持全身紧绷，直到回到起始姿势。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Squat_with_Plate_Movers": {
     "sourceName": "Squat with Plate Movers",
@@ -8386,7 +8386,7 @@
       null,
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
       null,
-      null,
+      "呼气并伸展踝关节，尽可能抬高脚跟，同时收缩小腿肌肉。全程保持膝关节固定，不要屈膝。顶峰收缩保持一秒，再缓慢下放。",
       "吸气，缓慢降低脚跟并屈踝，直到小腿有拉伸感，再回到起始位置。",
       "按建议次数重复。"
     ],
@@ -8434,7 +8434,7 @@
     "name": "站姿肱二头肌绳索弯举",
     "instructions": [
       null,
-      null,
+      "保持上臂固定，呼气弯举重量并收缩肱二头肌，只有前臂移动。继续弯举，直到肱二头肌充分收缩、杠铃到达肩部高度；顶峰停留一秒并挤压肌肉。",
       null,
       "按建议次数重复。"
     ],
@@ -8458,9 +8458,9 @@
       null,
       null,
       null,
-      null
+      "按建议次数左右交替完成。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Standing_Cable_Chest_Press": {
     "sourceName": "Standing Cable Chest Press",
@@ -8509,7 +8509,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "呼气并伸展踝关节，尽可能抬高脚跟，同时收缩小腿肌肉。全程保持膝关节固定，不要屈膝。顶峰收缩保持一秒，再缓慢下放。",
       "吸气，缓慢降低脚跟并屈踝，直到小腿有拉伸感，再回到起始位置。",
       "按建议次数重复。"
     ],
@@ -8577,7 +8577,7 @@
       null,
       null,
       null,
-      null,
+      "用肱三头肌发力将哑铃抬回起始位置，完成时呼气。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -8785,7 +8785,7 @@
       null,
       null,
       null,
-      null,
+      "用肱三头肌发力将哑铃抬回起始位置，完成时呼气。",
       "按建议次数重复。",
       "换另一侧手臂，重复动作。"
     ],
@@ -8958,7 +8958,7 @@
     "sourceName": "Stiff Leg Barbell Good Morning",
     "name": "直腿腿部杠铃早安式体前屈",
     "instructions": [
-      null,
+      "为确保安全，建议在深蹲架内完成该动作。首先将杠铃架调至适合自己的高度并装好重量。站到杠铃下方，让杠铃落在颈部下方、肩后上部（斜方肌）位置。",
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
       null,
       null,
@@ -8984,11 +8984,11 @@
     "name": "直臂哑铃上拉",
     "instructions": [
       "将一只哑铃竖直放在平板凳上。",
+      "确保哑铃稳固放在凳子上方，身体横向垂直于凳面躺下，只有肩部支撑在凳面上，形成十字姿势。髋部低于凳面，双膝弯曲，双脚稳固踩地，头部悬于凳子外。",
       null,
       null,
-      null,
-      null,
-      null
+      "沿下放时的弧线将哑铃抬回起始位置，完成时呼气。",
+      "在起始位置停留一秒，然后按规定次数重复动作。"
     ],
     "instructionStatus": "partial"
   },
@@ -9018,7 +9018,7 @@
     "sourceName": "Straight Raises on Incline Bench",
     "name": "上斜凳直臂前平举",
     "instructions": [
-      null,
+      "将杠铃放在上斜凳头端后方的地面上。",
       null,
       null,
       "回到起始位置。"
@@ -9041,11 +9041,11 @@
     "name": "相扑硬拉",
     "instructions": [
       null,
-      null,
-      null,
-      null
+      "深吸一口气，向下沉髋并目视前方，保持挺胸。双脚向两侧蹬地，重心放在脚跟附近，同时伸展髋关节和膝关节。",
+      "杠铃经过膝盖后，身体略向后靠并将髋部向前顶，同时夹紧肩胛骨。",
+      "屈髋并控制重量，缓慢将其放回地面。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Sumo_Deadlift_with_Bands": {
     "sourceName": "Sumo Deadlift with Bands",
@@ -9053,11 +9053,11 @@
     "instructions": [
       null,
       null,
-      null,
-      null,
-      null
+      "深吸一口气，向下沉髋并目视前方，保持挺胸。双脚向两侧蹬地，重心放在脚跟附近，同时伸展髋关节和膝关节。",
+      "杠铃经过膝盖后，身体略向后靠并将髋部向前顶，同时夹紧肩胛骨。",
+      "屈髋并控制重量，缓慢将其放回地面。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Sumo_Deadlift_with_Chains": {
     "sourceName": "Sumo Deadlift with Chains",
@@ -9065,11 +9065,11 @@
     "instructions": [
       null,
       null,
-      null,
-      null,
-      null
+      "深吸一口气，向下沉髋并目视前方，保持挺胸。双脚向两侧蹬地，重心放在脚跟附近，同时伸展髋关节和膝关节。",
+      "杠铃经过膝盖后，身体略向后靠并将髋部向前顶，同时夹紧肩胛骨。",
+      "屈髋并控制重量，缓慢将其放回地面。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Superman": {
     "sourceName": "Superman",
@@ -9381,9 +9381,9 @@
       null,
       null,
       null,
-      null
+      "肱二头肌在顶峰收缩时用力挤压一秒，然后按建议次数重复。"
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Two-Arm_Kettlebell_Clean": {
     "sourceName": "Two-Arm Kettlebell Clean",
@@ -9427,7 +9427,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "双臂向前伸直，按选定握距握住杠铃。躯干向后倾约30°，腰背自然伸展、挺胸。这是起始姿势。",
       null,
       null,
       "按规定次数重复该动作。"
@@ -9533,10 +9533,10 @@
     "sourceName": "Walking, Treadmill",
     "name": "行走跑步机",
     "instructions": [
-      null,
+      "踏上跑步机，从菜单中选择所需模式。多数跑步机提供手动模式，也可以选择预设程序。通常可输入年龄和体重，以估算训练消耗的热量；还可调整坡度来改变训练强度。",
       null
     ],
-    "instructionStatus": "pending"
+    "instructionStatus": "partial"
   },
   "Weighted_Ball_Hyperextension": {
     "sourceName": "Weighted Ball Hyperextension",
@@ -9569,7 +9569,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "吸气并屈肘缓慢下降身体，直到上臂与前臂夹角略小于90°。整个动作中肘部尽量靠近身体，前臂始终朝下。",
       null,
       "按建议次数重复。"
     ],
@@ -9682,9 +9682,9 @@
     "sourceName": "Wide-Grip Lat Pulldown",
     "name": "宽握距背阔肌下拉",
     "instructions": [
+      "坐到高位下拉器械上，双手握住顶部滑轮连接的宽杆。调整膝垫高度，使其贴合大腿，防止下拉时身体被配重带起。",
       null,
-      null,
-      null,
+      "双臂向前伸直，按选定握距握住杠铃。躯干向后倾约30°，腰背自然伸展、挺胸。这是起始姿势。",
       null,
       null,
       "按规定次数重复该动作。"
@@ -9695,7 +9695,7 @@
     "sourceName": "Wide-Grip Pulldown Behind The Neck",
     "name": "宽握距下拉后侧颈部",
     "instructions": [
-      null,
+      "坐到高位下拉器械上，双手握住顶部滑轮连接的宽杆。调整膝垫高度，使其贴合大腿，防止下拉时身体被配重带起。",
       null,
       null,
       null,
@@ -9711,7 +9711,7 @@
       "采用宽握距正握引体向上杆。",
       null,
       null,
-      null,
+      "顶峰收缩保持一秒后，吸气并缓慢放低躯干，回到起始姿势；此时双臂伸直、背阔肌充分拉伸。",
       "按规定次数重复该动作。"
     ],
     "instructionStatus": "partial"
@@ -9721,7 +9721,7 @@
     "name": "宽握距站姿杠铃弯举",
     "instructions": [
       null,
-      null,
+      "保持上臂固定，呼气并弯举重量，收缩肱二头肌。注意：只有前臂移动。",
       "继续弯举，直到肱二头肌充分收缩、杠铃到达肩部高度；保持一秒并主动挤压肱二头肌。",
       "吸气，缓慢将杠铃放回起始位置。",
       "按建议次数重复。"
@@ -9732,11 +9732,11 @@
     "sourceName": "Wide Stance Barbell Squat",
     "name": "宽距站距杠铃深蹲",
     "instructions": [
-      null,
+      "为确保安全，建议在深蹲架内完成该动作。首先将杠铃架调至适合自己的高度并装好重量。站到杠铃下方，让杠铃落在颈部下方、肩后上部（斜方肌）位置。",
       "双手分别握住杠铃两侧，先用腿部蹬地，同时伸直躯干，将杠铃从架上提起。",
       null,
-      null,
-      null,
+      "缓慢屈膝下放杠铃，保持躯干挺直、抬头目视前方，直到大腿与小腿夹角略小于90°（即大腿低于与地面平行的位置）。下放时吸气。注意：动作过程中留意膝盖与脚尖的相对位置，避免膝盖过度前移，确保动作稳定、无明显膝部不适。",
+      "呼气，以脚跟蹬地，同时伸直双腿，将杠铃抬起并回到起始姿势。",
       "按建议次数重复。"
     ],
     "instructionStatus": "partial"
@@ -9829,7 +9829,7 @@
     "instructions": [
       null,
       null,
-      null,
+      "离开深蹲架，双脚采用与肩同宽的中等站距，脚尖略微外展。始终抬头目视前方，避免低头导致失去平衡，同时保持背部挺直。这是起始姿势。（此处以中等站距为例，可根据训练目标选择宽站距或窄站距。）",
       null,
       null,
       "按建议次数重复。"
@@ -9840,7 +9840,7 @@
     "sourceName": "Zottman Curl",
     "name": "佐特曼弯举",
     "instructions": [
-      null,
+      "身体直立站好，双手各持一只哑铃，手臂自然垂于身体两侧，肘部靠近躯干。",
       null,
       null,
       null,
