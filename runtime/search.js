@@ -1,4 +1,5 @@
 // Serialized into the upstream WebView's webApp function at build time.
+const exerciseSearchCache = new WeakMap();
 function exerciseMatches(e, query, locale) {
   const norm = value => String(value || "").normalize("NFKC").toLowerCase().trim();
   const compact = value => norm(value).replace(/[\s_\-–—/（）(),，、]+/g, "");
@@ -39,13 +40,20 @@ function exerciseMatches(e, query, locale) {
     ["夹胸", "crossover"],
     ["飞鸟", "fly", "flyes"]
   ];
+  let cached = exerciseSearchCache.get(e);
+  if (!cached || cached.locale !== locale) {
   const fields = [e.n, e.id, entry.name, entry.sourceName, e.eq, e.cat, e.lv, e.mech, ...(e.pm || []), ...(e.sm || [])];
   const base = fields.flatMap(v => [v, terms[norm(v)], terms[v]]).filter(Boolean);
   const initial = base.map(compact);
+  const wordFields = base.map(v => norm(v).replace(/[_\-–—/]+/g, " "));
+  const hasAlias = v => /[a-z]/i.test(v) ? wordFields.some(f => (" " + f.replace(/[^a-z0-9 ]/g," ") + " ").includes(" " + norm(v).replace(/[_\-–—/]+/g," ") + " ")) : initial.some(f => f.includes(compact(v)));
   for (const group of aliases) {
-    if (group.some(v => initial.some(f => f.includes(compact(v))))) base.push(...group);
+    if (group.some(hasAlias)) base.push(...group);
   }
-  const haystack = base.map(compact).join(" ");
+  cached = {locale, haystack: base.map(compact).join(" ")};
+  exerciseSearchCache.set(e, cached);
+  }
+  const haystack = cached.haystack;
   if (haystack.includes(compact(q))) return true;
   const tokens = q.split(/[\s,，、]+/).filter(Boolean);
   if (tokens.length > 1) return tokens.every(t => haystack.includes(compact(t)));
