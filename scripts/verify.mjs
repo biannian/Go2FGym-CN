@@ -16,7 +16,7 @@ for (const [id, item] of Object.entries(exercises)) {
 }
 const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 const source = await readFile(output, "utf8");
-const firstLines = source.split(/\\r?\\n/).slice(0, 3).join("\\n");
+const firstLines = source.split(/\r?\n/).slice(0, 3).join("\n");
 if (!firstLines.includes("Variables used by Scriptable") || !firstLines.includes("icon-color:")) throw new Error("Scriptable metadata comments must remain the first lines of the generated file.");
 if (!source.includes("window.__GO2FGYM_CN__ = ")) throw new Error("Localization payload was not injected.");
 if (!source.includes("__GO2FGYM_CN_READY__")) throw new Error("Localization runtime was not injected.");
