@@ -38,7 +38,10 @@ const marker = "</script></body></html>";
 const markerCount = source.split(marker).length - 1;
 if (markerCount !== 1) throw new Error("Expected exactly one WebView closing marker, found " + markerCount + ". Upstream HTML structure changed.");
 const scriptTag = "<script>\n" + escapeTemplateLiteral(bootstrap) + "\n</script>";
-source = source.replace(marker, "</script>" + scriptTag + "</body></html>");
+// A replacement string would expand $&, $' and $` contained in the injected JS.
+// Use a callback so the bootstrap is inserted literally.
+if (/<\/script\b/i.test(bootstrap)) throw new Error("Unsafe closing script tag inside localization bootstrap.");
+source = source.replace(marker, () => "</script>" + scriptTag + "</body></html>");
 
 const langAnchor = '<html lang="en"';
 if (!source.includes(langAnchor)) throw new Error("Expected HTML language anchor was not found.");
@@ -110,7 +113,7 @@ let sourceEditCount = 1;
 for (const edit of sourceEdits) {
   const count = source.split(edit.from).length - 1;
   if (count !== 1) throw new Error("Source patch '" + edit.name + "' expected one match, found " + count + ". Inspect upstream before updating.");
-  source = source.replace(edit.from, edit.to);
+  source = source.replace(edit.from, () => edit.to);
   sourceEditCount++;
 }
 
