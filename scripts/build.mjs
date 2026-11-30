@@ -36,6 +36,61 @@ const langAnchor = '<html lang="en"';
 if (!source.includes(langAnchor)) throw new Error("Expected HTML language anchor was not found.");
 source = source.replace(langAnchor, '<html lang="zh-CN"');
 
+const sourceEdits = [
+  {
+    name: "widget words",
+    from: "words: { open: 'Tap to open', nothing: 'Nothing to show yet.', updated: 'Updated', yesterday: 'yesterday' },",
+    to: "words: { open: '点击打开', nothing: '暂无训练记录', updated: '更新于', yesterday: '昨天' },"
+  },
+  {
+    name: "widget set count",
+    from: 'const sets = (n) => n + (n === 1 ? " set" : " sets");',
+    to: 'const sets = (n) => n + " 组";'
+  },
+  {
+    name: "widget empty state",
+    from: 'if (!last) return { empty: "No workouts yet. Tap to start one." };',
+    to: 'if (!last) return { empty: "还没有训练记录。点击开始训练。" };'
+  },
+  {
+    name: "widget group label helper",
+    from: '  const last = list[0];\n  if (!last) return { empty: "还没有训练记录。点击开始训练。" };',
+    to: '  const last = list[0];\n  const groupLabel = (groups) => groups.map((name) => ({ Chest: "胸部", Back: "背部", Legs: "腿部", Shoulders: "肩部", Arms: "手臂", Glutes: "臀部", Core: "核心" }[name] || name).join("、");\n  if (!last) return { empty: "还没有训练记录。点击开始训练。" };'
+  },
+  {
+    name: "widget row muscle groups",
+    from: 'text: x.groups.join(", ") || "Workout"',
+    to: 'text: groupLabel(x.groups) || "训练"'
+  },
+  {
+    name: "widget hero muscle groups",
+    from: 'title: last.groups.join(", ") || "Workout"',
+    to: 'title: groupLabel(last.groups) || "训练"'
+  },
+  {
+    name: "widget week label",
+    from: 'sub: "This week, Monday to Sunday"',
+    to: 'sub: "本周（周一至周日）"'
+  },
+  {
+    name: "widget days ago",
+    from: 'ago + " days ago"',
+    to: 'ago + " 天前"'
+  },
+  {
+    name: "widget weekly footer",
+    from: 'footer: week.length + " this week"',
+    to: 'footer: "本周 " + week.length + " 次训练"'
+  }
+];
+let sourceEditCount = 0;
+for (const edit of sourceEdits) {
+  const count = source.split(edit.from).length - 1;
+  if (count !== 1) throw new Error("Source patch '" + edit.name + "' expected one match, found " + count + ". Inspect upstream before updating.");
+  source = source.replace(edit.from, edit.to);
+  sourceEditCount++;
+}
+
 const promptEdits = [
   [/Write in English/g, "Write in Simplified Chinese"],
   [/Plain English/g, "Simplified Chinese"]
@@ -56,4 +111,4 @@ await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, header + source, "utf8");
 await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, version, locale: "zh-CN", promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
 console.log("Built:", output);
-console.log("Upstream version:", version, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
+console.log("Upstream version:", version, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
