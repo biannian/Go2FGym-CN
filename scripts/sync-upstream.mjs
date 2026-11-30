@@ -6,7 +6,6 @@ const readJSON = async (name) => JSON.parse(await readFile(path.join(ROOT, name)
 const writeJSON = async (name, data) => writeFile(path.join(ROOT, name), JSON.stringify(data, null, 2) + "\n", "utf8");
 const upstream = await readJSON("upstream.json");
 const packageConfig = await readJSON("package.json");
-const releases = await readJSON("releases.json");
 const oldUpstreamVersion = upstream.version;
 const api = "https://api.github.com/repos/" + upstream.repository + "/commits/" + upstream.branch;
 const response = await fetch(api, { headers: { "Accept": "application/vnd.github+json", "User-Agent": "Go2FGym-CN-upstream-sync" } });
@@ -36,18 +35,6 @@ if (upstream.version === oldUpstreamVersion && packageConfig.scriptVersion) {
   }
 }
 packageConfig.scriptVersion = upstream.version + "." + patchNumber;
-releases.script = "dist/Go2FGym-CN.js";
-const nextRelease = {
-  version: packageConfig.scriptVersion,
-  title: "Go2FGym-CN " + packageConfig.scriptVersion,
-  highlights: [
-    { title: "同步上游 Go2FGym " + upstream.version },
-    { title: "保留简体中文界面、动作翻译和中文训练术语" },
-    { title: "修复与上游版本的兼容性" }
-  ]
-};
-releases.releases = [nextRelease].concat((releases.releases || []).filter((item) => item && item.version !== nextRelease.version)).slice(0, 20);
 await writeJSON("upstream.json", upstream);
 await writeJSON("package.json", packageConfig);
-await writeJSON("releases.json", releases);
 console.log("Upstream advanced:", commit.sha, "| upstream:", upstream.version, "| Go2FGym-CN:", packageConfig.scriptVersion);
