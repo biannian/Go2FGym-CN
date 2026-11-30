@@ -1,0 +1,71 @@
+name: Complete Chinese exercise instructions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/complete-instructions.yml'
+permissions:
+  contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install local translation model dependencies
+        run: |
+          python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'transformers>=4.48,<5' sentencepiece sacremoses opencc-python-reimplemented
+      - name: Translate every missing original instruction
+        run: python scripts/translate-missing-instructions.py
+      - name: Enable strict full-coverage release
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package.json","utf8")); const parts=p.scriptVersion.split("."); if (!p.requireCompleteInstructions) { parts[parts.length-1]=String(Number(parts.at(-1))+1); p.scriptVersion=parts.join("."); } p.requireCompleteInstructions=true; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");'
+      - name: Build and verify 100% Chinese coverage and WebView
+        run: npm run build:verify
+      - name: Update documentation from verified report
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const r = JSON.parse(fs.readFileSync("dist/exercise-translation-report.json", "utf8"));
+          if(r.translatedInstructionCount !== r.instructionCount) throw new Error("Incomplete translation");
+          let readme = fs.readFileSync("README.md", "utf8");
+          readme = readme.replace(/目前已翻译[^；\n]+；尚未覆盖的步骤会保留英文原文，不会显示机器拼接的半句。/, "目前已覆盖 " + r.translatedInstructionCount + "/" + r.instructionCount + " 条教学步骤（100%），" + r.fullyTranslatedExercises + " 个有步骤的动作具备完整中文文本；其余动作原库无教学步骤。已有精修翻译保留，新增 " + r.machineInstructionCount + " 条步骤由开源英译中模型生成，尚待专业审校。");
+          fs.writeFileSync("README.md", readme);
+          NODE
+      - name: Publish verified full-coverage bundle and translation cache atomically
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            if ! git diff --quiet HEAD origin/main -- . ':!dist/**' ':!translations/exercises.zh-CN.json' ':!releases.json'; then
+              echo 'Source changed during translation; refusing to publish stale output.'
+              exit 1
+            fi
+            git reset --mixed origin/main
+          fi
+          git add -f translations/instructions-machine.zh-CN.json translations/exercises.zh-CN.json package.json README.md dist/Go2FGym-CN.js dist/build-info.json dist/exercise-translation-report.json releases.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'release: publish fully localized exercise instruction library'
+            git push origin HEAD:main
+          fi
+      - name: Preserve generated translation cache for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chinese-instruction-cache
+          path: translations/instructions-machine.zh-CN.json
+          if-no-files-found: ignore
+          retention-days: 30
