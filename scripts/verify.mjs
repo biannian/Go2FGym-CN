@@ -13,6 +13,16 @@ const releases = await readJSON("releases.json");
 const upstream = await readJSON("upstream.json");
 const exerciseData = await readJSON("exercise-data.json");
 const exerciseReport = await readJSON("dist/exercise-translation-report.json");
+const counted = Object.values(exercises).flatMap(item => item.instructions);
+const validChinese = line => typeof line === "string" && /[\u3400-\u9fff]/.test(line) && !/[A-Za-z]{4,}(?:\s+[A-Za-z]{3,}){3,}/.test(line);
+if (counted.length !== exerciseReport.instructionCount ||
+    counted.filter(validChinese).length !== exerciseReport.translatedInstructionCount) {
+  throw new Error("Exercise translation report disagrees with actual Chinese instruction coverage.");
+}
+if (packageConfig.requireCompleteInstructions &&
+    (counted.some(line => !validChinese(line)) || exerciseReport.partiallyTranslatedExercises || exerciseReport.untranslatedInstructionExercises)) {
+  throw new Error("Refusing publication: at least one exercise instruction is still untranslated.");
+}
 if (Object.keys(exercises).length !== exerciseData.expectedCount || exerciseReport.exerciseNamesTranslated !== exerciseData.expectedCount) {
   throw new Error("Expected all " + exerciseData.expectedCount + " exercise names to be localized.");
 }
