@@ -7,6 +7,8 @@ const readJSON = async (name) => JSON.parse(await readFile(path.join(ROOT, name)
 const ui = await readJSON("translations/ui.zh-CN.json");
 const terms = await readJSON("translations/terms.zh-CN.json");
 const exercises = await readJSON("translations/exercises.zh-CN.json");
+const packageConfig = await readJSON("package.json");
+const releases = await readJSON("releases.json");
 for (const [name, data] of [["ui", ui], ["terms", terms], ["exercises", exercises]]) {
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error(name + " translation file must contain a JSON object.");
 }
@@ -25,6 +27,11 @@ if (!source.includes("Write in Simplified Chinese") && !source.includes("Simplif
 const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
 if (check.status !== 0) throw new Error("Generated Scriptable file failed JavaScript syntax check:\\n" + (check.stderr || check.stdout));
 const info = await readJSON("dist/build-info.json");
-if (!info.sourcePatches || !info.promptEdits) throw new Error("Build metadata does not report applied source and prompt patches.");
-console.log("Verified Go2FGym-CN", info.version, "from", info.ref, "| source patches:", info.sourcePatches, "| prompt edits:", info.promptEdits);
+if (!info.sourcePatches || !info.promptEdits || !info.upstreamVersion) throw new Error("Build metadata does not report the upstream version and applied patches.");
+if (info.version !== packageConfig.scriptVersion) throw new Error("Generated app version does not match package.json scriptVersion.");
+if (!source.includes("const APP_ID = 'go2fgym'")) throw new Error("The upstream storage identity must remain unchanged.");
+if (!source.includes("const REPO_RAW = 'https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/';")) throw new Error("In-app updates must point to the Chinese repository.");
+if (!source.includes("const SCRIPT_FILE = 'dist/Go2FGym-CN.js';")) throw new Error("In-app updates must download the generated Chinese bundle.");
+if (releases.script !== "dist/Go2FGym-CN.js") throw new Error("releases.json must point to the generated Chinese bundle.");
+console.log("Verified Go2FGym-CN", info.version, "| upstream", info.upstreamVersion, "from", info.ref, "| source patches:", info.sourcePatches, "| prompt edits:", info.promptEdits);
 console.log("UI:", Object.keys(ui).length, "| terms:", Object.keys(terms).length, "| exercises:", Object.keys(exercises).length, "| bytes:", (await stat(output)).size);
