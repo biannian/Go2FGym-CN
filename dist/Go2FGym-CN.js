@@ -1553,6 +1553,12 @@ window.__GO2FGYM_CN__ = {"locale":"zh-CN","ui":{"Train":"训练","History":"训�
 
   function dynamicText(value) {
     var m;
+    if ((m = value.match(/^(\\d+) exercises for (.+?) stored on this phone(?:, updated (.+?))?\\. Photos and instructions from free-exercise-db \\(public domain\\)\\.$/i))) {
+      var equipment = m[2].split(/\\s*,\\s*|\\s+and\\s+/i).map(function (name) {
+        return termLower[name.trim().toLowerCase()] || name.trim();
+      }).join("、");
+      return "本机已保存 " + m[1] + " 个动作（" + equipment + "）" + (m[3] ? "，更新于 " + m[3] : "") + "。图片与教学说明来自 free-exercise-db（公共领域）。";
+    }
     if ((m = value.match(/^(\\d+)\\s+exercises?$/i))) return m[1] + " 个动作";
     if ((m = value.match(/^(\\d+)\\s+selected:?$/i))) return "已选择 " + m[1] + " 个";
     if ((m = value.match(/^Show\\s+(\\d+)\\s+exercises?$/i))) return "查看 " + m[1] + " 个动作";
