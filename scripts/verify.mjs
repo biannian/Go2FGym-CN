@@ -10,6 +10,19 @@ const exercises = await readJSON("translations/exercises.zh-CN.json");
 const packageConfig = await readJSON("package.json");
 const releases = await readJSON("releases.json");
 const upstream = await readJSON("upstream.json");
+const exerciseData = await readJSON("exercise-data.json");
+const exerciseReport = await readJSON("dist/exercise-translation-report.json");
+if (Object.keys(exercises).length !== exerciseData.expectedCount || exerciseReport.exerciseNamesTranslated !== exerciseData.expectedCount) {
+  throw new Error("Expected all " + exerciseData.expectedCount + " exercise names to be localized.");
+}
+if (exerciseReport.exerciseCount !== exerciseData.expectedCount || exerciseReport.translatedInstructionCount < 1) {
+  throw new Error("Exercise localization report is incomplete.");
+}
+for (const [id, item] of Object.entries(exercises)) {
+  if (!item.sourceName || !item.name || !Array.isArray(item.instructions)) throw new Error("Invalid exercise translation entry: " + id);
+  if (item.instructions.some((line) => line !== null && (typeof line !== "string" || !line.trim()))) throw new Error("Invalid translated instruction entry: " + id);
+  if (/[A-Za-z]/.test(item.name.replace(/\b(?:BOSU|JM|V|T)\b/gi, ""))) throw new Error("English remains in exercise name: " + id + " => " + item.name);
+}
 for (const [name, data] of [["ui", ui], ["terms", terms], ["exercises", exercises]]) {
   if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error(name + " translation file must contain a JSON object.");
 }
@@ -46,4 +59,4 @@ if (!source.includes("const SCRIPT_FILE = 'dist/Go2FGym-CN.js';")) throw new Err
 if (releases.script !== "dist/Go2FGym-CN.js") throw new Error("releases.json must point to the generated Chinese bundle.");
 if (!Array.isArray(releases.releases) || !releases.releases.some((item) => item && item.version === info.version)) throw new Error("releases.json must include the successfully built version.");
 console.log("Verified Go2FGym-CN", info.version, "| upstream", info.upstreamVersion, "from", info.ref, "| source patches:", info.sourcePatches, "| prompt edits:", info.promptEdits);
-console.log("UI:", Object.keys(ui).length, "| terms:", Object.keys(terms).length, "| exercises:", Object.keys(exercises).length, "| bytes:", (await stat(output)).size);
+console.log("UI:", Object.keys(ui).length, "| terms:", Object.keys(terms).length, "| exercises:", Object.keys(exercises).length, "| instruction coverage:", exerciseReport.instructionCoveragePercent + "%", "| bytes:", (await stat(output)).size);
