@@ -39,6 +39,19 @@ UPSTREAM_REF=<commit-sha> npm run build
 
 正式构建默认使用 `upstream.json` 中锁定的 Commit，确保可复现。
 
+## 安装到 Scriptable
+
+推荐使用仓库内的 [install-cn.js](./install-cn.js) 安装器：
+
+1. 在 iPhone 上打开 `install-cn.js` 的 Raw 文件，使用分享菜单导入 Scriptable。
+2. 运行安装器，选择「打开中文版」。它会把 `Go2FGym-CN.js` 安装到当前 Scriptable 脚本目录。
+3. 首次启动接受免责声明，并在 Wi-Fi 下下载动作库。
+4. 以后重新运行安装器即可手动更新；应用内更新器也已改为检查本仓库的 `releases.json`，不会下载上游英文版。
+
+中文版保留上游 `APP_ID = go2fgym`，因此会沿用原版 `Go2FGym` 数据目录、训练记录、设置和 Keychain 密钥。建议迁移后以 Go2FGym-CN 作为唯一日常入口，避免同时运行两个版本时共享同一份数据。
+
+直接下载：[中文版安装器](https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/install-cn.js) · [完整中文版脚本](https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/dist/Go2FGym-CN.js)
+
 ## 翻译维护
 
 | 文件 | 内容 |
