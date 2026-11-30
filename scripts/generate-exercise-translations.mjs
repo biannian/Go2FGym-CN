@@ -44,6 +44,7 @@ const rules = [...compositeRules, ...baseRules].sort((a, b) => b[0].length - a[0
 function escapeRegExp(value) {
   return value.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
 }
+const missingNameTokens = new Set();
 function translateName(sourceName) {
   if (overrides[sourceName]) return overrides[sourceName];
   let value = sourceName;
@@ -60,9 +61,11 @@ function translateName(sourceName) {
     }
     const translated = tokenMap[part.toLowerCase()];
     if (translated === undefined) {
-      throw new Error("Missing exercise-name token translation: " + part + " in " + sourceName);
+      missingNameTokens.add(part);
+      result.push("未译");
+    } else {
+      result.push(translated);
     }
-    result.push(translated);
   }
   return result.join("");
 }
@@ -107,6 +110,7 @@ for (const item of source) {
     instructionStatus: status
   };
 }
+if (missingNameTokens.size) throw new Error("Missing exercise-name token translations: " + [...missingNameTokens].sort().join(", "));
 await writeFile(path.join(ROOT, "translations/exercises.zh-CN.json"), JSON.stringify(output, null, 2) + "\n", "utf8");
 const report = {
   source: exerciseSource.repository + "@" + exerciseSource.commit,
