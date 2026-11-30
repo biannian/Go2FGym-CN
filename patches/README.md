@@ -16,4 +16,4 @@ The runtime translator only changes rendered DOM text and selected accessibility
 
 Exercise step translations are selected by the currently displayed exercise title and the original source exercise name. Missing translations remain in English until added to `translations/exercises.zh-CN.json`.
 
-Current limitation: the first localization pass covers the WebView app. Scriptable native widget drawing strings and all 800+ exercise records still need a dedicated translation pass.
+Current coverage: the WebView app uses a DOM localization observer; the build also patches the native widget's empty state, group names, set counts, relative-day labels and footer. Sixteen common exercises have translated names and instructions, while a phrase-based fallback translates many recognizable exercise names without changing their source IDs. Remaining widget date formatting, less common dynamic text and the majority of exercise instructions still need a dedicated translation pass.
