@@ -55,7 +55,7 @@ const sourceEdits = [
   {
     name: "widget group label helper",
     from: '  const last = list[0];\n  if (!last) return { empty: "还没有训练记录。点击开始训练。" };',
-    to: '  const last = list[0];\n  const groupLabel = (groups) => groups.map((name) => ({ Chest: "胸部", Back: "背部", Legs: "腿部", Shoulders: "肩部", Arms: "手臂", Glutes: "臀部", Core: "核心" }[name] || name).join("、");\n  if (!last) return { empty: "还没有训练记录。点击开始训练。" };'
+    to: '  const last = list[0];\n  const groupLabel = (groups) => groups.map((name) => ({ Chest: "胸部", Back: "背部", Legs: "腿部", Shoulders: "肩部", Arms: "手臂", Glutes: "臀部", Core: "核心" }[name] || name)).join("、");\n  if (!last) return { empty: "还没有训练记录。点击开始训练。" };'
   },
   {
     name: "widget row muscle groups",
