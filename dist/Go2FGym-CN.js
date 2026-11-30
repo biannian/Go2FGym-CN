@@ -1649,7 +1649,7 @@ window.__GO2FGYM_CN__ = {"locale":"zh-CN","ui":{"Train":"训练","History":"训�
     var result = value;
     var hasMovement = false;
     exerciseNameRules.forEach(function (rule) {
-      var escaped = rule[0].replace(/[-[\\]{}()*+?.,\\\\^$|#\\s]/g, "\\\\</script></body></html>");
+      var escaped = rule[0].replace(/[-[\\]{}()*+?.,\\\\^$|#\\s]/g, "\\\\$&");
       var pattern = new RegExp("(^|[^A-Za-z])" + escaped + "(?=$|[^A-Za-z])", "ig");
       if (pattern.test(result)) {
         result = result.replace(pattern, function (match, prefix) { return prefix + rule[1]; });
