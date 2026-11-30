@@ -43,11 +43,20 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            # Never publish a bundle built from stale source. If only generated
+            # artifacts changed, retain this verified build on the latest head.
+            if ! git diff --quiet HEAD origin/main -- . ':!dist/**' ':!translations/exercises.zh-CN.json' ':!releases.json'; then
+              echo 'Source changed during build; refusing to publish stale output.'
+              exit 1
+            fi
+            git reset --mixed origin/main
+          fi
           git add -f dist/Go2FGym-CN.js dist/build-info.json releases.json dist/exercise-translation-report.json translations/exercises.zh-CN.json
           if git diff --cached --quiet; then
             echo 'Generated bundle is already current.'
           else
             git commit -m 'build: publish Go2FGym-CN Scriptable bundle'
-            git pull --rebase origin main
             git push
           fi
