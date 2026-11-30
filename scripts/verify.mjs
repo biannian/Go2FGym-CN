@@ -2,6 +2,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { Script, runInNewContext } from "node:vm";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJSON = async (name) => JSON.parse(await readFile(path.join(ROOT, name), "utf8"));
 const ui = await readJSON("translations/ui.zh-CN.json");
@@ -40,6 +41,71 @@ if (!source.includes('<html lang="zh-CN"')) throw new Error("HTML lang attribute
 if (!source.includes("Write in Simplified Chinese") && !source.includes("Simplified Chinese")) throw new Error("AI prompts were not localized.");
 const check = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: source, encoding: "utf8" });
 if (check.status !== 0) throw new Error("Generated Scriptable file failed JavaScript syntax check:\\n" + (check.stderr || check.stdout));
+// Render the actual generated HTML, not just the outer Scriptable JS.
+const htmlStart = source.indexOf("function buildHTML() {");
+const htmlEndMarker = "</body></html>" + String.fromCharCode(96) + ";\n}";
+const htmlEnd = source.indexOf(htmlEndMarker, htmlStart);
+if (htmlStart < 0 || htmlEnd < 0) throw new Error("Cannot locate generated HTML builder.");
+const htmlBuilder = source.slice(htmlStart, htmlEnd + htmlEndMarker.length);
+const html = runInNewContext(htmlBuilder + "\nbuildHTML()", {
+  CSS: "",
+  lookState: () => ({ shown: "light", font: "system", textSize: 1, density: "normal" }),
+  webApp: function () {}
+});
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
+if (scripts.length !== 2) throw new Error("Expected exactly two complete scripts in generated HTML.");
+if ((html.match(/<\/body>/gi) || []).length !== 1 || (html.match(/<\/html>/gi) || []).length !== 1) {
+  throw new Error("Generated HTML contains premature body or HTML closing tags.");
+}
+const runtime = await readFile(path.join(ROOT, "runtime/localize.js"), "utf8");
+const expectedBootstrap = "window.__GO2FGYM_CN__ = " + JSON.stringify({ locale: "zh-CN", ui, terms, exercises }) + ";\n" + runtime;
+const actualBootstrap = scripts[1][1];
+if (actualBootstrap.trim() !== expectedBootstrap.trim()) throw new Error("Rendered localization script differs from the original bootstrap; check escaping and replacement tokens.");
+for (const [i, match] of scripts.entries()) new Script(match[1], { filename: "webview-script-" + i + ".js" });
+if (!html.endsWith("</script></body></html>")) throw new Error("Unexpected content after WebView script.");
+
+// Execute the extracted localization script against a minimal DOM fixture.
+// This verifies startup and the MutationObserver path for dynamically rendered labels.
+function fixture(label) {
+  const parent = {
+    nodeType: 1, childNodes: [], attributes: {},
+    closest: () => null, matches: () => false,
+    hasAttribute(name) { return Object.hasOwn(this.attributes, name); },
+    getAttribute(name) { return this.attributes[name] ?? null; },
+    setAttribute(name, value) { this.attributes[name] = value; }
+  };
+  const node = { nodeType: 3, nodeValue: label, parentElement: parent };
+  parent.childNodes.push(node);
+  return { parent, node };
+}
+const cases = [
+  ["Train", "训练"], ["Workout", "当前训练"], ["History", "训练历史"], ["Progress", "训练进度"],
+  ["Shoulders", "肩部"], ["Arms", "手臂"], ["Glutes", "臀部"], ["Core", "核心"],
+  ["Pick a muscle group", "选择一个训练肌群"], ["Update library", "更新动作库"],
+  ["Disclaimer", "免责声明"], ["Wide-Grip Lat Pulldown", exercises["Wide-Grip_Lat_Pulldown"].name],
+  ["466 exercises for bodyweight, dumbbell, barbell and bands stored on this phone, updated 11月30日 周一. Photos and instructions from free-exercise-db (public domain).", "本机已保存 466 个动作（自重、哑铃、杠铃、弹力带），更新于 11月30日 周一。图片与教学说明来自 free-exercise-db（公共领域）。"]
+].map(([input, expected]) => ({ ...fixture(input), expected }));
+const root = { nodeType: 1, childNodes: cases.map(x => x.parent), hasAttribute: () => false };
+let mutationCallback;
+const window = {};
+runInNewContext(actualBootstrap, {
+  window,
+  document: { documentElement: root },
+  MutationObserver: class {
+    constructor(callback) { mutationCallback = callback; }
+    observe() {}
+    disconnect() {}
+  }
+});
+if (!window.__GO2FGYM_CN_READY__ || root.lang !== "zh-CN") throw new Error("Localization runtime did not initialize.");
+for (const item of cases) {
+  if (item.node.nodeValue !== item.expected) throw new Error("WebView translation mismatch: " + item.node.nodeValue + " != " + item.expected);
+}
+const dynamic = fixture("Show 25 exercises");
+mutationCallback([{ type: "childList", addedNodes: [dynamic.parent] }]);
+if (dynamic.node.nodeValue !== "查看 25 个动作") throw new Error("Dynamic WebView translation failed.");
+console.log("Verified rendered WebView scripts, localization startup and dynamic text translation.");
+
 const info = await readJSON("dist/build-info.json");
 const installer = await readFile(path.join(ROOT, "install-cn.js"), "utf8");
 const installerCheck = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: installer, encoding: "utf8" });
