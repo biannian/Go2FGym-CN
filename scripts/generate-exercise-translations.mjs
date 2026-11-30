@@ -9,6 +9,15 @@ const manual = await readJSON("translations/exercises-manual.zh-CN.json");
 const overrides = await readJSON("translations/exercise-name-overrides.zh-CN.json");
 const tokenMap = await readJSON("translations/exercise-name-tokens.zh-CN.json");
 const instructionPhrases = await readJSON("translations/instructions.zh-CN.json");
+const packageConfig = await readJSON("package.json");
+let machine = {};
+try { machine = await readJSON("translations/instructions-machine.zh-CN.json"); }
+catch (error) { if (error.code !== "ENOENT") throw error; }
+function isChineseStep(value) {
+  return typeof value === "string" && /[\u3400-\u9fff]/.test(value) &&
+    !/[A-Za-z]{4,}(?:\s+[A-Za-z]{3,}){3,}/.test(value);
+}
+let machineInstructionCount = 0;
 const runtime = await readFile(path.join(ROOT, "runtime/localize.js"), "utf8");
 
 const url = "https://raw.githubusercontent.com/" + exerciseSource.repository + "/" + exerciseSource.commit + "/" + exerciseSource.file;
@@ -93,10 +102,15 @@ for (const item of source) {
       throw new Error("Manual instruction count mismatch for " + item.id + ": source " + originalInstructions.length + ", translated " + instructions.length);
     }
   } else {
-    instructions = originalInstructions.map((line) => instructionPhrases[line] || null);
+    instructions = originalInstructions.map((line) => {
+      if (isChineseStep(instructionPhrases[line])) return instructionPhrases[line];
+      if (isChineseStep(machine[line])) { machineInstructionCount++; return machine[line]; }
+      return null;
+    });
   }
   instructionCount += originalInstructions.length;
-  translatedInstructionCount += instructions.filter(Boolean).length;
+  if (instructions.some(line => line !== null && !isChineseStep(line))) throw new Error("Invalid Chinese instruction for " + item.id);
+  translatedInstructionCount += instructions.filter(isChineseStep).length;
   const status = instructions.length === 0 ? "none" :
     instructions.every(Boolean) ? "complete" :
     instructions.some(Boolean) ? "partial" : "pending";
@@ -110,6 +124,9 @@ for (const item of source) {
     instructionStatus: status
   };
 }
+if (packageConfig.requireCompleteInstructions && instructionCount !== translatedInstructionCount) {
+  throw new Error("Full translation required: " + translatedInstructionCount + "/" + instructionCount);
+}
 if (missingNameTokens.size) throw new Error("Missing exercise-name token translations: " + [...missingNameTokens].sort().join(", "));
 await writeFile(path.join(ROOT, "translations/exercises.zh-CN.json"), JSON.stringify(output, null, 2) + "\n", "utf8");
 const report = {
@@ -118,6 +135,7 @@ const report = {
   exerciseNamesTranslated: Object.keys(output).length,
   instructionCount,
   translatedInstructionCount,
+  machineInstructionCount,
   instructionCoveragePercent: Number((translatedInstructionCount / instructionCount * 100).toFixed(1)),
   fullyTranslatedExercises: complete,
   partiallyTranslatedExercises: partial,
