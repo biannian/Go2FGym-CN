@@ -37,6 +37,18 @@
     if ((m = value.match(/^Add a set to (.+)$/i))) return "为「" + m[1] + "」添加一组";
     if ((m = value.match(/^Complete exercise$/i))) return "完成动作";
     if ((m = value.match(/^Do (.+) next$/i))) return "下一步：" + m[1];
+    if ((m = value.match(/^(\d+) days ago$/i))) return m[1] + " 天前";
+    if ((m = value.match(/^(\d+) this week$/i))) return "本周 " + m[1] + " 次训练";
+    if ((m = value.match(/^This week, Monday to Sunday$/i))) return "本周（周一至周日）";
+    if ((m = value.match(/^This week: (\d+) workouts?, (\d+) sets?(?:, (.+) lifted)?\.$/i))) return "本周：" + m[1] + " 次训练，" + m[2] + " 组" + (m[3] ? "，累计举起 " + m[3] : "") + "。";
+    if ((m = value.match(/^Set (\d+) of (\d+)(.*)$/i))) return "第 " + m[1] + " 组 / 共 " + m[2] + " 组" + m[3];
+    if ((m = value.match(/^Writing a (.+) title and description…$/i))) return "正在撰写" + m[1] + "风格的标题和描述…";
+    if ((m = value.match(/^Build next workout: (.+), based on (.+)$/i))) return "根据 " + m[2] + " 生成下一次训练：" + m[1];
+    if ((m = value.match(/^You have Go2FGym (.+)\. New versions come through the App Store \(or TestFlight\)\.$/i))) return "当前使用 Go2FGym " + m[1] + "。新版本通过 App Store（或 TestFlight）提供。";
+    if ((m = value.match(/^You have (.+)\. Here’s what you get:$/i))) return "当前版本：" + m[1] + "。本次更新包括：";
+    if ((m = value.match(/^Blueprint (.+) · since (.+) (.+)$/i))) return "蓝图 " + m[1] + " · 自 " + m[2] + " " + m[3];
+    if ((m = value.match(/^About (.+) min, (.+), (.+)\.$/i))) return "约 " + m[1] + " 分钟，" + m[2] + "，" + m[3] + "。";
+    if ((m = value.match(/^Counting since (.+)$/i))) return "统计起始日期：" + m[1];
     return value;
   }
 
