@@ -116,6 +116,25 @@ mutationCallback([{ type: "childList", addedNodes: [dynamic.parent] }]);
 if (dynamic.node.nodeValue !== "查看 25 个动作") throw new Error("Dynamic WebView translation failed.");
 console.log("Verified rendered WebView scripts, localization startup and dynamic text translation.");
 
+// Execute the helper actually embedded in webApp, not a standalone copy.
+const searchSource = await readFile(path.join(ROOT, "runtime/search.js"), "utf8");
+if (!source.includes(searchSource) || !source.includes(".filter((e) => exerciseMatches(e, q, window.__GO2FGYM_CN__))")) throw new Error("Bilingual search patch missing.");
+const search = runInNewContext(searchSource + "\nexerciseMatches", {});
+const searchLocale = { exercises, terms };
+const checkSearch = (id, queries, negative = []) => {
+  const item = exercises[id];
+  if (!item) throw new Error("Missing search test exercise: " + id);
+  const e = { id, n: item.sourceName, pm: [], sm: [] };
+  for (const q of queries) if (!search(e, q, searchLocale)) throw new Error("Search missed " + id + ": " + q);
+  for (const q of negative) if (search(e, q, searchLocale)) throw new Error("Search false positive " + id + ": " + q);
+};
+checkSearch("Dumbbell_Bench_Press", ["卧推","哑铃卧推","哑铃 卧推","Dumbbell bench press","BENCH PRESS","胸推","  哑铃  "], ["杠铃卧推","硬拉"]);
+checkSearch("Wide-Grip_Lat_Pulldown", ["高位下拉","高位拉背","宽握 下拉","lat pulldown"], ["深蹲","哑铃卧推"]);
+checkSearch("Pullups", ["引体","引体向上","pull-up"]);
+checkSearch("Leg_Press", ["腿举","倒蹬","leg press"]);
+checkSearch("Seated_Cable_Rows", ["坐姿划船","绳索 划船","cable row"]);
+console.log("Verified bilingual exercise search and aliases.");
+
 const info = await readJSON("dist/build-info.json");
 const installer = await readFile(path.join(ROOT, "install-cn.js"), "utf8");
 const installerCheck = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: installer, encoding: "utf8" });
