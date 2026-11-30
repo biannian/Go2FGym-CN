@@ -109,6 +109,6 @@ const header = "// Go2FGym-CN localization build\n// Upstream: " + upstream.repo
 const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, header + source, "utf8");
-await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, version, locale: "zh-CN", promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
+await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, version, locale: "zh-CN", sourcePatches: sourceEditCount, promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
 console.log("Built:", output);
 console.log("Upstream version:", version, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
