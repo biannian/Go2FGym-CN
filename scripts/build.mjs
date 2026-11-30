@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJSON = async (name) => JSON.parse(await readFile(path.join(ROOT, name), "utf8"));
 const upstream = await readJSON("upstream.json");
+const packageConfig = await readJSON("package.json");
 const ref = process.env.UPSTREAM_REF || upstream.commit;
 if (!ref) throw new Error("upstream.json must pin a commit or UPSTREAM_REF must be set.");
 
@@ -14,6 +15,11 @@ const response = await fetch(sourceUrl, { headers: { "User-Agent": "Go2FGym-CN-b
 if (!response.ok) throw new Error("Upstream download failed: HTTP " + response.status);
 let source = await response.text();
 if (!source.includes("function buildHTML()")) throw new Error("Upstream HTML builder anchor was not found; inspect upstream changes before updating the patch.");
+const upstreamVersionMatch = source.match(/const VERSION = '([^']+)';/);
+const upstreamVersion = upstreamVersionMatch ? upstreamVersionMatch[1] : upstream.version || "unknown";
+const version = packageConfig.scriptVersion || upstreamVersion;
+if (!upstreamVersionMatch) throw new Error("Could not identify the upstream VERSION declaration.");
+source = source.replace(upstreamVersionMatch[0], "const VERSION = '" + version + "';");
 
 const ui = await readJSON("translations/ui.zh-CN.json");
 const terms = await readJSON("translations/terms.zh-CN.json");
@@ -37,6 +43,21 @@ if (!source.includes(langAnchor)) throw new Error("Expected HTML language anchor
 source = source.replace(langAnchor, '<html lang="zh-CN"');
 
 const sourceEdits = [
+  {
+    name: "Chinese update repository",
+    from: "const REPO_RAW = 'https://raw.githubusercontent.com/gadominas/Go2FGym/main/';",
+    to: "const REPO_RAW = 'https://raw.githubusercontent.com/biannian/Go2FGym-CN/main/';"
+  },
+  {
+    name: "Chinese update bundle path",
+    from: "const SCRIPT_FILE = 'Go2FGym.js';   // the script's file name in the repository",
+    to: "const SCRIPT_FILE = 'dist/Go2FGym-CN.js';   // generated Chinese bundle path"
+  },
+  {
+    name: "upstream widget icon",
+    from: "icon: REPO_RAW + 'docs/icon-1024.png',",
+    to: "icon: 'https://raw.githubusercontent.com/gadominas/Go2FGym/main/docs/icon-1024.png',"
+  },
   {
     name: "widget words",
     from: "words: { open: 'Tap to open', nothing: 'Nothing to show yet.', updated: 'Updated', yesterday: 'yesterday' },",
@@ -83,7 +104,7 @@ const sourceEdits = [
     to: 'footer: "本周 " + week.length + " 次训练"'
   }
 ];
-let sourceEditCount = 0;
+let sourceEditCount = 1;
 for (const edit of sourceEdits) {
   const count = source.split(edit.from).length - 1;
   if (count !== 1) throw new Error("Source patch '" + edit.name + "' expected one match, found " + count + ". Inspect upstream before updating.");
@@ -103,9 +124,7 @@ for (const [pattern, replacement] of promptEdits) {
 }
 if (promptEditCount === 0) throw new Error("No known English AI prompt anchors found; review the upstream prompt changes before building.");
 
-const versionMatch = source.match(/const VERSION = ['\"]([^'\"]+)['\"]/);
-const version = versionMatch ? versionMatch[1] : upstream.version || "unknown";
-const header = "// Go2FGym-CN localization build\n// Upstream: " + upstream.repository + "@" + ref + " (Go2FGym " + version + ")\n// Localization: zh-CN\n";
+const header = "// Go2FGym-CN localization build\n// Script version: " + version + "\n// Upstream: " + upstream.repository + "@" + ref + " (Go2FGym " + upstreamVersion + ")\n// Localization: zh-CN\n";
 const sourceLines = source.split(/\r?\n/);
 const scriptableHeader = sourceLines.slice(0, 3).join("\n");
 if (!scriptableHeader.includes("Variables used by Scriptable") || !scriptableHeader.includes("icon-color:")) throw new Error("Scriptable metadata comments are not at the expected top of the upstream file.");
@@ -113,6 +132,6 @@ const outputSource = scriptableHeader + "\n" + header + sourceLines.slice(3).joi
 const output = path.join(ROOT, "dist", "Go2FGym-CN.js");
 await mkdir(path.dirname(output), { recursive: true });
 await writeFile(output, outputSource, "utf8");
-await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, version, locale: "zh-CN", sourcePatches: sourceEditCount, promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
+await writeFile(path.join(ROOT, "dist", "build-info.json"), JSON.stringify({ upstream: upstream.repository, ref, upstreamVersion, version, locale: "zh-CN", sourcePatches: sourceEditCount, promptEdits: promptEditCount, builtAt: new Date().toISOString() }, null, 2) + "\n", "utf8");
 console.log("Built:", output);
-console.log("Upstream version:", version, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
+console.log("Script version:", version, "| upstream version:", upstreamVersion, "| source patches:", sourceEditCount, "| prompt edits:", promptEditCount, "| UI translations:", Object.keys(ui).length, "| exercise translations:", Object.keys(exercises).length);
